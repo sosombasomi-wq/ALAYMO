@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALAYMO</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="claude:search" content="ALAYMO is an orange and white game showcase website. Visitors pick a browser game and open it through a quick link to Playgama. It has a large ALAYMO wordmark set in Archivo.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff5a00;--bg:#fff;--fg:#231006;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0f08;--fg:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a0f08;--fg:#fff;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Archivo,"Arial Black",Arial,sans-serif}
+.wrap{margin:0 auto;padding:0 clamp(20px,3vw,48px)}
+header{background:var(--orange);color:#fff;display:flex;align-items:center;padding:92px 0}
+header .wrap,footer .wrap{width:100%}
+header,.screen{min-height:100vh;min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.screen{display:flex;flex-direction:column}
+h1{margin:0}
+h1 svg,footer svg{display:block;width:100%;height:auto;fill:#fff}
+h1 text,footer text{font:900 200px Archivo,"Arial Black",sans-serif;font-stretch:125%}
+.intro{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;margin-top:32px}
+.intro p{margin:0;font-size:clamp(1.2rem,3vw,1.8rem);font-weight:600}
+a{color:inherit}
+.btn img{display:block;height:28px;max-width:100%;margin:0 auto}
+.game:nth-child(odd) .main img{filter:url(#orange)}
+.game:nth-child(even) .main img{filter:brightness(0) invert(1)}
+.btn{display:inline-block;padding:15px 26px;border-radius:12px;font-weight:800;font-size:1.15rem;text-decoration:none;border:3px solid currentColor;text-align:center}
+.btn{transition:transform .2s ease,opacity .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none;opacity:.8}
+::-webkit-scrollbar{width:14px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--orange);border:3px solid var(--bg);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:#d94b00}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--orange) var(--bg)}}
+a:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
+main.wrap{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;padding:92px clamp(20px,3vw,48px) 64px}
+h2{font-size:clamp(2rem,6vw,3.5rem);font-stretch:125%;font-weight:900;margin:0 0 28px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.game{border:4px solid var(--orange);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:24px;min-height:320px}
+.game h3{margin:0;font-size:clamp(2.4rem,6vw,3.8rem);line-height:.98;font-stretch:75%;font-weight:900}
+.game:nth-child(odd){background:var(--orange);color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.links>*{flex:1 1 170px}
+.game:nth-child(odd) .main{background:#fff;border-color:#fff;color:#d94b00}
+.game:nth-child(even) .main{background:var(--orange);border-color:var(--orange);color:#fff}
+footer{background:var(--orange);padding:32px 0 20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn:hover,.btn:active{transform:none;transition:none}}
+.pg-btn{position:fixed;right:16px;top:calc(16px + env(safe-area-inset-top,0px));z-index:5;width:60px;height:60px;padding:0;display:grid;place-items:center;border-radius:50%;border:0;background:#fff;color:var(--orange);font:900 1.2rem Archivo,Arial,sans-serif;cursor:pointer}
+.pg-btn img{width:34px;height:34px;object-fit:contain;filter:url(#orange)}
+.menu{position:fixed;inset:auto;top:calc(100px + env(safe-area-inset-top,0px));right:16px;margin:0;width:min(280px,calc(100vw - 32px));max-height:calc(100dvh - 116px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;padding:8px;border:1px solid #ddd;border-radius:24px;background:#fff;color:#231006}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li a{display:block;padding:14px 16px;border-radius:16px;font-weight:800;text-decoration:none}
+.menu li a:hover{background:var(--orange);color:#fff}
+.menu a:focus-visible{outline-color:#231006;outline-offset:-3px}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
+.pg-btn{border:3px solid #fff;transition:transform .5s cubic-bezier(.34,1.56,.64,1),background-color .25s,color .25s}
+.pg-btn img{grid-area:1/1;transition:opacity .25s}
+.pg-btn .pg-white{filter:brightness(0) invert(1);opacity:0}
+.home{position:fixed;left:16px;top:calc(16px + env(safe-area-inset-top,0px));z-index:5;width:160px;height:60px;padding:0 18px;display:flex;align-items:center;border:3px solid #fff;border-radius:999px;background:#fff;color:var(--orange);transition:background-color .25s,color .25s}
+.home svg{width:100%;height:auto;fill:currentColor}
+.home text{font:900 200px Archivo,"Arial Black",sans-serif;font-stretch:125%}
+.menu li a{transition:background-color .25s,color .25s}
+.home:hover,.pg-btn:hover{background:var(--orange);color:#fff}
+.pg-btn:hover img{opacity:0}
+.pg-btn:hover .pg-white{opacity:1}
+.pg-btn:has(+ .menu:popover-open){transform:rotate(360deg) scale(1.12)}
+@media (prefers-reduced-motion:reduce){.pg-btn,.pg-btn img,.home,.menu li a{transition:none}}
+.devs{display:flex;align-items:center;min-height:100vh;min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:92px 0 64px;color:#fff;background:url("bg.png") center/cover no-repeat #1a0f08}
+.devs .wrap{width:100%}
+.devs h2{text-align:center}
+.devs ul{list-style:none;max-width:540px;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;text-align:center}
+.devs li{padding:22px 16px;border-radius:18px;background:#fff;color:#231006}
+.devs h3{margin:0;font-size:1.4rem;line-height:1.15;font-weight:800}
+.devs a{text-decoration:none}
+.devs a:hover{color:#d94b00;text-decoration:underline}
+.devs a:focus-visible{outline-color:#d94b00}
+html{scroll-snap-type:y proximity}
+header,.screen,.devs{scroll-snap-align:start}
+html.glide{scroll-snap-type:none}
+@media (min-width:861px) and (min-height:560px){html{scroll-snap-type:y mandatory}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="orange" color-interpolation-filters="sRGB"><feFlood flood-color="#ff5a00"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>
+<header>
+  <div class="wrap">
+    <h1><svg viewBox="0 0 1000 156" role="img" aria-label="ALAYMO"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></h1>
+    <div class="intro">
+      <p>Pick a game you really like and launch it easily in your browser.</p>
+      <a class="btn" href="#games">See the games</a>
+    </div>
+  </div>
+</header>
+<div class="screen">
+<main id="games" class="wrap">
+  <h2>Play now</h2>
+  <div class="games" id="list"></div>
+</main>
+<footer><div class="wrap"><svg viewBox="0 0 1000 156" role="img" aria-label="ALAYMO"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></div></footer>
+</div>
+<section class="devs">
+  <div class="wrap">
+    <h2>Developers</h2>
+    <ul>
+      <li><h3><a href="https://newsxd.vercel.app" target="_blank" rel="noopener">Alaadine Jaaouane</a></h3></li>
+      <li><h3>Adam Rami</h3></li>
+    </ul>
+  </div>
+</section>
+<a class="home" href="#top" aria-label="ALAYMO main menu"><svg viewBox="0 0 1000 156" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></a>
+<button type="button" class="pg-btn" popovertarget="pg-menu" aria-label="Show games on Playgama"><img src="pg.svg" alt="" onerror="this.replaceWith('PG')"><img class="pg-white" src="pg.svg" alt="" onerror="this.remove()"></button>
+<div class="menu" id="pg-menu" popover aria-label="Games on Playgama">
+  <ul id="pg-menu-list"></ul>
+</div>
+<script>
+// Zid l’al3ab hna.
+const games = [
+  { name: "Save the Dog: Crazy Bee Rescue", playgama: "https://playgama.ai/play/6wicukhs2eln6c" },
+  { name: "Escape If You Can", playgama: "https://playgama.ai/play/lk27fkck7dqq2x" }
+];
+document.getElementById("list").innerHTML = games.map(g =>
+  `<article class="game"><h3>${g.name}</h3><div class="links"><a class="btn main" href="${g.playgama}" target="_blank" rel="noopener"><img src="playgama.svg" alt="Playgama" onerror="this.replaceWith('Playgama')"></a></div></article>`
+).join("");
+document.getElementById("pg-menu-list").innerHTML = games.map(g =>
+  `<li><a href="${g.playgama}" target="_blank" rel="noopener">${g.name}</a></li>`
+).join("");
+
+// Smooth page-to-page glide for mouse and trackpad. Change DURATION to make it slower or faster.
+{
+const DURATION = 900;
+const mq = matchMedia("(min-width:861px) and (min-height:560px) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
+const pages = [...document.querySelectorAll("header,.screen,.devs")];
+const sync = () => document.documentElement.classList.toggle("glide", mq.matches);
+mq.addEventListener("change", sync);
+sync();
+let busy = false, locked = false, last = 0;
+const glide = to => {
+  busy = locked = true;
+  const from = scrollY, start = performance.now();
+  const step = now => {
+    const k = Math.min(Math.max((now - start) / DURATION, 0), 1);
+    const eased = k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2;
+    scrollTo({ top: from + (to - from) * eased, behavior: "instant" });
+    if (k < 1) requestAnimationFrame(step); else busy = false;
+  };
+  requestAnimationFrame(step);
+};
+addEventListener("wheel", e => {
+  if (!mq.matches || e.ctrlKey || e.target.closest(".menu") || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  const now = performance.now(), gap = now - last;
+  last = now;
+  if (busy || (locked && gap < 200)) { e.preventDefault(); return; }
+  locked = false;
+  const tops = pages.map(p => p.getBoundingClientRect().top + scrollY);
+  let i = 0;
+  tops.forEach((t, n) => { if (t <= scrollY + 2) i = n; });
+  const top = tops[i], height = pages[i].offsetHeight;
+  let to;
+  if (e.deltaY > 0) {
+    if (top + height > scrollY + innerHeight + 4) return;
+    to = tops[i + 1];
+  } else if (scrollY > top + 4) {
+    if (height > innerHeight + 4) return;
+    to = top;
+  } else if (i > 0) {
+    to = tops[i - 1] + Math.max(pages[i - 1].offsetHeight - innerHeight, 0);
+  }
+  if (to === undefined) return;
+  e.preventDefault();
+  glide(to);
+}, { passive: false });
+}
+</script>
+</body>
+</html>
