@@ -4,17 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ALAYMO</title>
+<meta name="description" content="Pick a browser game you like and launch it in one tap. ALAYMO is a small showcase of games you can play on Playgama.">
+<meta name="theme-color" content="#ff5a00">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ALAYMO">
+<meta property="og:description" content="Pick a browser game you like and launch it in one tap.">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="claude:search" content="ALAYMO is an orange and white game showcase website. Visitors pick a browser game and open it through a quick link to Playgama. It has a large ALAYMO wordmark set in Archivo.">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cairo:wght@400..900&display=swap" rel="stylesheet">
 <style>
 :root{--orange:#ff5a00;--bg:#fff;--fg:#231006;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0f08;--fg:#fff;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1a0f08;--fg:#fff;color-scheme:dark}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:Archivo,"Arial Black",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Archivo,Cairo,"Arial Black",Arial,sans-serif}
 .wrap{margin:0 auto;padding:0 clamp(20px,3vw,48px)}
 header{background:var(--orange);color:#fff;display:flex;align-items:center;padding:92px 0}
 header .wrap,footer .wrap{width:100%}
@@ -24,28 +31,27 @@ h1{margin:0}
 h1 svg,footer svg{display:block;width:100%;height:auto;fill:#fff}
 h1 text,footer text{font:900 200px Archivo,"Arial Black",sans-serif;font-stretch:125%}
 .intro{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;margin-top:32px}
-.intro p{margin:0;font-size:clamp(1.2rem,3vw,1.8rem);font-weight:600}
+.intro p{margin:0;font-size:clamp(1.2rem,3vw,1.8rem);font-weight:700;text-wrap:balance}
 a{color:inherit}
-.btn img{display:block;height:28px;max-width:100%;margin:0 auto}
+.btn img{display:block;height:28px;max-width:100%}
 .game:nth-child(odd) .main img{filter:url(#orange)}
 .game:nth-child(even) .main img{filter:brightness(0) invert(1)}
-.btn{display:inline-block;padding:15px 26px;border-radius:12px;font-weight:800;font-size:1.15rem;text-decoration:none;border:3px solid currentColor;text-align:center}
+.btn{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:15px 26px;border-radius:12px;font-weight:800;font-size:1.2rem;text-decoration:none;border:3px solid currentColor;text-align:center}
 .btn{transition:transform .2s ease,opacity .2s ease}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:none;opacity:.8}
-::-webkit-scrollbar{width:14px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--orange);border:3px solid var(--bg);border-radius:999px}
-::-webkit-scrollbar-thumb:hover{background:#d94b00}
-@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--orange) var(--bg)}}
+html:not(.csb){scrollbar-color:var(--orange) var(--bg)}
+html.csb{scrollbar-width:none}
+html.csb::-webkit-scrollbar{display:none}
 a:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
 main.wrap{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;padding:92px clamp(20px,3vw,48px) 64px}
-h2{font-size:clamp(2rem,6vw,3.5rem);font-stretch:125%;font-weight:900;margin:0 0 28px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
-.game{border:4px solid var(--orange);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:24px;min-height:320px}
-.game h3{margin:0;font-size:clamp(2.4rem,6vw,3.8rem);line-height:.98;font-stretch:75%;font-weight:900}
+h2{text-wrap:balance;font-size:clamp(2rem,6vw,3.5rem);font-stretch:125%;font-weight:900;margin:0 0 28px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),280px));gap:16px}
+.game{border:3px solid var(--orange);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:16px;min-height:170px}
+.game h3{margin:0;text-wrap:balance;overflow-wrap:break-word;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1;font-stretch:75%;font-weight:900}
 .game:nth-child(odd){background:var(--orange);color:#fff}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.game .btn{padding:11px 16px;border-width:2px}
 .links>*{flex:1 1 170px}
 .game:nth-child(odd) .main{background:#fff;border-color:#fff;color:#d94b00}
 .game:nth-child(even) .main{background:var(--orange);border-color:var(--orange);color:#fff}
@@ -84,52 +90,151 @@ html{scroll-snap-type:y proximity}
 header,.screen,.devs{scroll-snap-align:start}
 html.glide{scroll-snap-type:none}
 @media (min-width:861px) and (min-height:560px){html{scroll-snap-type:y mandatory}}
+svg{direction:ltr}
+.lang-btn{position:fixed;right:86px;top:calc(16px + env(safe-area-inset-top,0px));z-index:5;width:60px;height:60px;padding:0;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:#fff;color:var(--orange);cursor:pointer;transition:transform .5s cubic-bezier(.34,1.56,.64,1),background-color .25s,color .25s}
+.lang-btn svg{width:30px;height:30px}
+.lang-btn:has(+ .menu:popover-open){transform:rotate(360deg) scale(1.12)}
+.lang-btn:hover{background:var(--orange);color:#fff}
+.lang-menu{right:86px;width:min(220px,calc(100vw - 102px))}
+.menu li button{display:block;width:100%;padding:14px 16px;border:0;border-radius:16px;background:none;color:inherit;font:800 1rem Archivo,Cairo,"Arial Black",Arial,sans-serif;text-align:start;cursor:pointer;transition:background-color .25s,color .25s}
+.menu li button[aria-current="true"]{background:#fff0e8;color:#d94b00}
+.menu li button:hover{background:var(--orange);color:#fff}
+.menu button:focus-visible{outline-color:#231006;outline-offset:-3px}
+@media (max-width:380px){.home{width:120px}}
+@media (prefers-reduced-motion:reduce){.lang-btn,.menu li button{transition:none}}
+html.loading{overflow:hidden}
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:0 clamp(20px,3vw,48px);background:var(--orange);color:#fff}
+#loader.done{transform:translateY(-100%);transition:transform .8s cubic-bezier(.77,0,.18,1)}
+#loader svg{display:block;width:100%;max-width:1000px;height:auto}
+#loader text{font:900 200px Archivo,"Arial Black",sans-serif;font-stretch:125%}
+#loader .ghost{fill:rgba(255,255,255,.28)}
+#loader .solid{fill:#fff}
+#loader p{margin:0;display:flex;align-items:baseline;gap:14px;font-weight:900;font-size:clamp(1.2rem,2.6vw,1.6rem);font-stretch:125%}
+#loader-pct{min-width:4ch;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){#loader.done{transition:none}}
+footer{padding:28px 0;overflow:hidden}
+.marquee{overflow:hidden;direction:ltr;color:#fff;font:900 clamp(2.2rem,7vw,5.5rem)/1.1 Archivo,"Arial Black",sans-serif;font-stretch:125%}
+.marquee-track{display:flex;width:max-content;animation:marquee 40s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;flex-shrink:0;align-items:center}
+.marquee-group span{white-space:nowrap;padding-right:.9em}
+.marquee-group span::after{content:"";display:inline-block;width:.22em;height:.22em;margin-left:.9em;border-radius:50%;background:#fff;vertical-align:middle}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none;width:auto;padding:0 clamp(20px,3vw,48px)}.marquee-group:last-child,.marquee-group span:last-child,.marquee-group span::after{display:none}.marquee-group span{white-space:normal;padding:0}}
+.sbar{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:6;width:18px;height:min(56vh,420px);border:3px solid var(--orange);border-radius:8px;background:#fff;touch-action:none}
+.sbar:hover,.sbar.on{opacity:1}
+.sthumb{position:absolute;left:2px;right:2px;top:2px;min-height:36px;border-radius:4px;background:var(--orange);cursor:grab;touch-action:none}
+.sthumb:hover{background:#d94b00}
+.sthumb:active{cursor:grabbing}
+html.dragging{scroll-snap-type:none}
+@media (prefers-reduced-motion:reduce){.sbar{transition:none}}
 </style>
+<noscript><style>#loader{display:none}</style></noscript>
 </head>
 <body>
+<div id="loader" role="progressbar" aria-label="Loading" data-i18n-aria="loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <svg viewBox="0 0 1000 156" aria-hidden="true"><defs><clipPath id="ldclip"><rect id="ldrect" x="0" y="0" width="0" height="156"/></clipPath></defs><text class="ghost" x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text><text class="solid" clip-path="url(#ldclip)" x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg>
+  <p><span data-i18n="loading">Loading</span><span id="loader-pct">0%</span></p>
+</div>
+<script>document.documentElement.classList.add("loading")</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="orange" color-interpolation-filters="sRGB"><feFlood flood-color="#ff5a00"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>
 <header>
   <div class="wrap">
     <h1><svg viewBox="0 0 1000 156" role="img" aria-label="ALAYMO"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></h1>
     <div class="intro">
-      <p>Pick a game you really like and launch it easily in your browser.</p>
-      <a class="btn" href="#games">See the games</a>
+      <p data-i18n="intro">Pick a game you really like and launch it easily in your browser.</p>
+      <a class="btn" href="#games" data-i18n="see">See the games</a>
     </div>
   </div>
 </header>
 <div class="screen">
 <main id="games" class="wrap">
-  <h2>Play now</h2>
+  <h2 data-i18n="play">Play now</h2>
   <div class="games" id="list"></div>
+  <noscript><p>Turn on JavaScript to see the games.</p></noscript>
 </main>
-<footer><div class="wrap"><svg viewBox="0 0 1000 156" role="img" aria-label="ALAYMO"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></div></footer>
+<footer>
+  <div class="marquee" role="img" aria-label="ALAYMO GAMES - INDIE GAMES ON PLAYGAMA">
+    <div class="marquee-track"><div class="marquee-group"><span>ALAYMO GAMES - INDIE GAMES ON PLAYGAMA</span><span>ALAYMO GAMES - INDIE GAMES ON PLAYGAMA</span></div><div class="marquee-group"><span>ALAYMO GAMES - INDIE GAMES ON PLAYGAMA</span><span>ALAYMO GAMES - INDIE GAMES ON PLAYGAMA</span></div></div>
+  </div>
+</footer>
 </div>
 <section class="devs">
   <div class="wrap">
-    <h2>Developers</h2>
+    <h2 data-i18n="devs">Developers</h2>
     <ul>
       <li><h3><a href="https://newsxd.vercel.app" target="_blank" rel="noopener">Alaadine Jaaouane</a></h3></li>
       <li><h3>Adam Rami</h3></li>
     </ul>
   </div>
 </section>
-<a class="home" href="#top" aria-label="ALAYMO main menu"><svg viewBox="0 0 1000 156" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></a>
-<button type="button" class="pg-btn" popovertarget="pg-menu" aria-label="Show games on Playgama"><img src="pg.svg" alt="" onerror="this.replaceWith('PG')"><img class="pg-white" src="pg.svg" alt="" onerror="this.remove()"></button>
-<div class="menu" id="pg-menu" popover aria-label="Games on Playgama">
+<a class="home" href="#top" aria-label="ALAYMO, back to top" data-i18n-aria="home"><svg viewBox="0 0 1000 156" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></a>
+<button type="button" class="pg-btn" popovertarget="pg-menu" aria-label="Show games on Playgama" data-i18n-aria="pgBtn"><img src="pg.svg" alt="" onerror="this.replaceWith('PG')"><img class="pg-white" src="pg.svg" alt="" onerror="this.remove()"></button>
+<nav class="menu" id="pg-menu" popover aria-label="Games on Playgama" data-i18n-aria="pgMenu">
   <ul id="pg-menu-list"></ul>
-</div>
+</nav>
+<div class="sbar" aria-hidden="true"><div class="sthumb"></div></div>
+<button type="button" class="lang-btn" popovertarget="lang-menu" aria-label="Language" data-i18n-aria="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></button>
+<nav class="menu lang-menu" id="lang-menu" popover aria-label="Language" data-i18n-aria="lang">
+  <ul id="lang-list"></ul>
+</nav>
 <script>
 // Zid l’al3ab hna.
 const games = [
   { name: "Save the Dog: Crazy Bee Rescue", playgama: "https://playgama.ai/play/6wicukhs2eln6c" },
   { name: "Escape If You Can", playgama: "https://playgama.ai/play/lk27fkck7dqq2x" }
 ];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 document.getElementById("list").innerHTML = games.map(g =>
-  `<article class="game"><h3>${g.name}</h3><div class="links"><a class="btn main" href="${g.playgama}" target="_blank" rel="noopener"><img src="playgama.svg" alt="Playgama" onerror="this.replaceWith('Playgama')"></a></div></article>`
+  `<article class="game"><h3>${esc(g.name)}</h3><div class="links"><a class="btn main" href="${esc(g.playgama)}" target="_blank" rel="noopener"><img src="playgama.svg" alt="" onerror="this.replaceWith('Playgama')"></a></div></article>`
 ).join("");
 document.getElementById("pg-menu-list").innerHTML = games.map(g =>
-  `<li><a href="${g.playgama}" target="_blank" rel="noopener">${g.name}</a></li>`
+  `<li><a href="${esc(g.playgama)}" target="_blank" rel="noopener">${esc(g.name)}</a></li>`
 ).join("");
+
+// Languages. Add a new one: put it in `langs` and give it a block in `T`.
+const langs = [
+  { tag: "AR", code: "ar", name: "العربية", dir: "rtl" },
+  { tag: "EN", code: "en", name: "English" },
+  { tag: "FR", code: "fr", name: "Français" },
+  { tag: "JP", code: "ja", name: "日本語" },
+  { tag: "BR", code: "pt-BR", name: "Português" },
+  { tag: "CH", code: "zh", name: "中文" }
+];
+const T = {
+  AR: { intro: "اختر لعبة تعجبك حقًا وشغّلها بسهولة في متصفحك.", see: "شاهد الألعاب", play: "العب الآن", devs: "المطورون", home: "ALAYMO، العودة إلى الأعلى", pgBtn: "عرض الألعاب على Playgama", pgMenu: "ألعاب على Playgama", playGame: "العب {name} على Playgama (يفتح في تبويب جديد)", lang: "اللغة", loading: "جارٍ التحميل" },
+  EN: { intro: "Pick a game you really like and launch it easily in your browser.", see: "See the games", play: "Play now", devs: "Developers", home: "ALAYMO, back to top", pgBtn: "Show games on Playgama", pgMenu: "Games on Playgama", playGame: "Play {name} on Playgama (opens in a new tab)", lang: "Language", loading: "Loading" },
+  FR: { intro: "Choisis un jeu qui te plaît vraiment et lance-le facilement dans ton navigateur.", see: "Voir les jeux", play: "Jouer maintenant", devs: "Développeurs", home: "ALAYMO, retour en haut", pgBtn: "Afficher les jeux sur Playgama", pgMenu: "Jeux sur Playgama", playGame: "Jouer à {name} sur Playgama (s'ouvre dans un nouvel onglet)", lang: "Langue", loading: "Chargement" },
+  JP: { intro: "本当に好きなゲームを選んで、ブラウザで簡単に起動しよう。", see: "ゲームを見る", play: "今すぐプレイ", devs: "開発者", home: "ALAYMO、ページの先頭へ戻る", pgBtn: "Playgamaのゲームを表示", pgMenu: "Playgamaのゲーム", playGame: "Playgamaで{name}をプレイ（新しいタブで開きます）", lang: "言語", loading: "読み込み中" },
+  BR: { intro: "Escolha um jogo de que você realmente gosta e abra-o facilmente no seu navegador.", see: "Ver os jogos", play: "Jogar agora", devs: "Desenvolvedores", home: "ALAYMO, voltar ao topo", pgBtn: "Mostrar jogos no Playgama", pgMenu: "Jogos no Playgama", playGame: "Jogar {name} no Playgama (abre em uma nova aba)", lang: "Idioma", loading: "Carregando" },
+  CH: { intro: "挑选你真正喜欢的游戏，在浏览器中轻松启动。", see: "查看游戏", play: "立即游玩", devs: "开发者", home: "ALAYMO，回到顶部", pgBtn: "显示 Playgama 上的游戏", pgMenu: "Playgama 上的游戏", playGame: "在 Playgama 上玩 {name}（在新标签页中打开）", lang: "语言", loading: "加载中" }
+};
+const langList = document.getElementById("lang-list");
+langList.innerHTML = langs.map(l => `<li><button type="button" lang="${l.code}" data-tag="${l.tag}">${l.name}</button></li>`).join("");
+const setLang = tag => {
+  const l = langs.find(x => x.tag === tag) || langs[1], t = T[l.tag];
+  document.documentElement.lang = l.code;
+  document.documentElement.dir = l.dir || "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
+  document.querySelectorAll(".game .main").forEach((a, i) => a.setAttribute("aria-label", t.playGame.replace("{name}", games[i].name)));
+  langList.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(b.dataset.tag === l.tag)));
+};
+langList.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setLang(b.dataset.tag);
+  try { localStorage.setItem("lang", b.dataset.tag); } catch (err) {}
+  document.getElementById("lang-menu").hidePopover();
+});
+let start = null;
+try { start = localStorage.getItem("lang"); } catch (err) {}
+if (!start) {
+  const n = (navigator.language || "en").slice(0, 2).toLowerCase();
+  const m = langs.find(l => l.code.slice(0, 2).toLowerCase() === n);
+  start = m ? m.tag : "EN";
+}
+setLang(start);
 
 // Smooth page-to-page glide for mouse and trackpad. Change DURATION to make it slower or faster.
 {
@@ -175,6 +280,101 @@ addEventListener("wheel", e => {
   e.preventDefault();
   glide(to);
 }, { passive: false });
+}
+</script>
+<script>
+// Loading screen. Add any new image file to `files` so it is ready before the page shows.
+{
+const loader = document.getElementById("loader");
+if (loader) {
+  const MIN = 1400, TIMEOUT = 8000;
+  const files = ["icon.png", "pg.svg", "playgama.svg", "bg.png"];
+  const font = (spec, txt) => document.fonts ? document.fonts.load(spec, txt).catch(() => {}) : Promise.resolve();
+  const img = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
+  const jobs = [
+    Promise.all([font("900 1em Archivo"), ...(document.documentElement.lang === "ar" ? [font("900 1em Cairo", "ع")] : [])]),
+    ...files.map(img)
+  ];
+  let got = 0, shown = 0, closing = false;
+  jobs.forEach(j => j.then(() => { got++; }));
+  const rect = document.getElementById("ldrect"), pct = document.getElementById("loader-pct");
+  const t0 = performance.now();
+  const finish = () => {
+    if (closing) return;
+    closing = true;
+    rect.setAttribute("width", 1000);
+    pct.textContent = "100%";
+    loader.setAttribute("aria-valuenow", 100);
+    const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    setTimeout(() => {
+      loader.classList.add("done");
+      document.documentElement.classList.remove("loading");
+      setTimeout(() => loader.remove(), calm ? 0 : 900);
+    }, calm ? 0 : 250);
+  };
+  const frame = now => {
+    const target = Math.min(got / jobs.length, Math.min(Math.max((now - t0) / MIN, 0), 1));
+    shown += (target - shown) * .14;
+    if (target - shown < .004) shown = target;
+    rect.setAttribute("width", shown * 1000);
+    pct.textContent = Math.round(shown * 100) + "%";
+    loader.setAttribute("aria-valuenow", Math.round(shown * 100));
+    if (shown >= 1 || now - t0 > TIMEOUT) finish(); else requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+}
+</script>
+<script>
+// Custom scrollbar: replaces the native bar and follows the page.
+{
+const bar = document.querySelector(".sbar"), thumb = bar && bar.firstElementChild;
+if (bar) {
+  const de = document.documentElement;
+  de.classList.add("csb");
+  let idle;
+  const update = () => {
+    const total = de.scrollHeight, max = total - innerHeight;
+    bar.hidden = max <= 1;
+    if (bar.hidden) return;
+    const size = Math.max(bar.clientHeight * innerHeight / total, 36), travel = bar.clientHeight - 4 - size;
+    thumb.style.height = size + "px";
+    thumb.style.transform = `translateY(${Math.min(Math.max(scrollY / max, 0), 1) * travel}px)`;
+  };
+  addEventListener("scroll", () => {
+    update();
+    bar.classList.add("on");
+    clearTimeout(idle);
+    idle = setTimeout(() => bar.classList.remove("on"), 900);
+  }, { passive: true });
+  addEventListener("resize", update);
+  new ResizeObserver(update).observe(document.body);
+  thumb.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    thumb.setPointerCapture(e.pointerId);
+    de.classList.add("dragging");
+    const y0 = e.clientY, s0 = scrollY;
+    const move = m => {
+      const travel = bar.clientHeight - 4 - thumb.offsetHeight;
+      if (travel <= 0) return;
+      scrollTo({ top: s0 + (m.clientY - y0) * (de.scrollHeight - innerHeight) / travel, behavior: "instant" });
+    };
+    const up = () => {
+      de.classList.remove("dragging");
+      thumb.removeEventListener("pointermove", move);
+      thumb.removeEventListener("pointerup", up);
+      thumb.removeEventListener("pointercancel", up);
+    };
+    thumb.addEventListener("pointermove", move);
+    thumb.addEventListener("pointerup", up);
+    thumb.addEventListener("pointercancel", up);
+  });
+  bar.addEventListener("pointerdown", e => {
+    if (e.target !== bar) return;
+    scrollBy({ top: (e.clientY < thumb.getBoundingClientRect().top ? -1 : 1) * innerHeight, behavior: "smooth" });
+  });
+  update();
+}
 }
 </script>
 </body>
