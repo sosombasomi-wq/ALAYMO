@@ -168,6 +168,15 @@ h2{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1}
 .leave-actions .btn{flex:1 1 150px;cursor:pointer;font-family:inherit}
 .leave .stay{background:none;color:var(--orange);border-color:var(--orange)}
 .leave .go{background:var(--orange);color:#fff;border-color:var(--orange)}
+/* Top buttons flip to orange while they sit over a light screen (the script at the bottom sets .inv). */
+.pg-btn,.home,.pg-link,.lang-btn{transition:background-color .25s,color .25s,border-color .25s}
+.pg-btn.inv,.home.inv,.pg-link.inv,.lang-btn.inv{background:var(--orange);color:#fff;border-color:var(--orange)}
+.pg-btn.inv:hover,.home.inv:hover,.pg-link.inv:hover,.lang-btn.inv:hover{background:#d94b00;border-color:#d94b00}
+.pg-btn.inv img{opacity:0}
+.pg-btn.inv .pg-white{opacity:1}
+.pg-link.inv .pl-ico img{opacity:0}
+.pg-link.inv .pl-ico .pl-white{opacity:1}
+@media (prefers-reduced-motion:reduce){.pg-btn,.home,.pg-link,.lang-btn{transition:none}}
 </style>
 <noscript><style>#loader{display:none}</style></noscript>
 </head>
@@ -188,7 +197,7 @@ h2{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1}
   </div>
 </header>
 <div class="screen">
-<main id="games" class="wrap">
+<main id="games" class="wrap" data-light>
   <h2 data-i18n="play">Play now</h2>
   <div class="games" id="list"></div>
   <noscript><p>Turn on JavaScript to see the games.</p></noscript>
@@ -468,6 +477,27 @@ if (loader) {
     const r = dlg.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
   });
+}
+</script>
+<script>
+// Top buttons turn orange while they are over a light screen (any element marked data-light).
+{
+  const btns = [...document.querySelectorAll(".pg-btn,.home,.pg-link,.lang-btn")];
+  const lights = [...document.querySelectorAll("[data-light]")];
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const rects = lights.map(l => l.getBoundingClientRect());
+    btns.forEach(b => {
+      const r = b.getBoundingClientRect(), y = r.top + r.height / 2;
+      b.classList.toggle("inv", rects.some(q => q.top <= y && q.bottom > y));
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  document.addEventListener("langchange", queue);
+  update();
 }
 </script>
 </body>

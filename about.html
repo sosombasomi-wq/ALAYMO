@@ -38,7 +38,7 @@ svg{direction:ltr}
 @media (max-width:359px){.home{left:16px}.pg-btn{top:calc(86px + env(safe-area-inset-top,0px))}}
 
 /* Hero */
-header{background:radial-gradient(rgba(255,255,255,.2) 1.6px,transparent 1.8px) 0 0/30px 30px,var(--orange);color:#fff;padding:112px 0 64px}
+header{background:radial-gradient(rgba(255,255,255,.2) 1.6px,transparent 1.8px) 0 0/30px 30px,var(--orange);color:#fff;padding:112px 0 64px;display:flex;align-items:center}
 h1{display:flex;align-items:center;gap:3%}
 h1 svg{display:block;flex:1 1 0;min-width:0;width:100%;height:auto;overflow:visible;fill:#fff;filter:drop-shadow(0 clamp(3px,.7vw,12px) 0 rgba(35,16,6,.2))}
 h1 text{font:900 200px Archivo,"Arial Black",sans-serif;font-stretch:125%}
@@ -53,7 +53,7 @@ h1 text{font:900 200px Archivo,"Arial Black",sans-serif;font-stretch:125%}
 :root[dir="rtl"] .btn::after{transform:scaleX(-1)}
 
 /* About text + facts */
-main{background:radial-gradient(rgba(255,90,0,.16) 1.6px,transparent 1.8px) 0 0/30px 30px;padding:72px 0}
+main{background:radial-gradient(rgba(255,90,0,.16) 1.6px,transparent 1.8px) 0 0/30px 30px;padding:112px 0 72px;display:flex;align-items:center}
 main h2{text-wrap:balance;font-size:clamp(2.4rem,7vw,4.2rem);font-stretch:125%;font-weight:900;line-height:1;margin-bottom:28px}
 main p{margin:0 0 40px;max-width:46ch;font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.4;font-weight:600;text-wrap:pretty}
 .facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),280px));gap:22px}
@@ -62,7 +62,7 @@ main p{margin:0 0 40px;max-width:46ch;font-size:clamp(1.2rem,2.6vw,1.6rem);line-
 .facts h3{font-size:clamp(1.7rem,4.2vw,2.3rem);font-stretch:75%;font-weight:900;line-height:1;overflow-wrap:break-word}
 
 /* Developers: same block as the home page */
-.devs{padding:72px 0 80px;color:#fff;background:url("bg.png") center/cover no-repeat #1a0f08}
+.devs{flex:1;display:flex;align-items:center;padding:112px 0 80px;color:#fff;background:url("bg.png") center/cover no-repeat #1a0f08}
 .devs h2{text-align:center;font-size:clamp(2.4rem,7vw,4.2rem);font-stretch:125%;font-weight:900;line-height:1;margin-bottom:28px;text-wrap:balance}
 .devs ul{list-style:none;max-width:540px;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;text-align:center}
 .devs li{padding:22px 16px;border-radius:18px;background:#fff;color:#231006}
@@ -73,6 +73,22 @@ main p{margin:0 0 40px;max-width:46ch;font-size:clamp(1.2rem,2.6vw,1.6rem);line-
 
 footer{background:var(--orange);color:#fff;padding:28px 0;text-align:center;font-weight:900;font-stretch:125%;font-size:clamp(.9rem,2.4vw,1.2rem);letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pg-btn,.pg-btn img,.home,.btn{transition:none}.btn:hover{transform:none}}
+/* Full-screen sections */
+header,main,.last{min-height:100vh;min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+header .wrap,main .wrap,.devs .wrap{width:100%}
+.last{display:flex;flex-direction:column}
+html{scroll-snap-type:y proximity}
+header,main,.last{scroll-snap-align:start}
+@media (min-width:861px) and (min-height:560px){html{scroll-snap-type:y mandatory}}
+/* Top buttons flip to orange while they sit over a light screen (the script at the bottom sets .inv). */
+.pg-btn,.home,.pg-link,.lang-btn{transition:background-color .25s,color .25s,border-color .25s}
+.pg-btn.inv,.home.inv,.pg-link.inv,.lang-btn.inv{background:var(--orange);color:#fff;border-color:var(--orange)}
+.pg-btn.inv:hover,.home.inv:hover,.pg-link.inv:hover,.lang-btn.inv:hover{background:#d94b00;border-color:#d94b00}
+.pg-btn.inv img{opacity:0}
+.pg-btn.inv .pg-white{opacity:1}
+.pg-link.inv .pl-ico img{opacity:0}
+.pg-link.inv .pl-ico .pl-white{opacity:1}
+@media (prefers-reduced-motion:reduce){.pg-btn,.home,.pg-link,.lang-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -91,7 +107,7 @@ footer{background:var(--orange);color:#fff;padding:28px 0;text-align:center;font
   </div>
 </header>
 
-<main>
+<main data-light>
   <div class="wrap">
     <h2 data-i18n="title">About ALAYMO</h2>
     <p data-i18n="body">ALAYMO is a small showcase of indie browser games. Pick a game you like, tap its Playgama button, and it opens ready to play in your browser.</p>
@@ -103,6 +119,7 @@ footer{background:var(--orange);color:#fff;padding:28px 0;text-align:center;font
   </div>
 </main>
 
+<div class="last">
 <section class="devs">
   <div class="wrap">
     <h2 data-i18n="devs">Developers</h2>
@@ -114,6 +131,7 @@ footer{background:var(--orange);color:#fff;padding:28px 0;text-align:center;font
 </section>
 
 <footer>ALAYMO GAMES - INDIE GAMES ON PLAYGAMA</footer>
+</div>
 
 <script>
 // The page follows the language picked on the home page (saved there as "lang").
@@ -137,6 +155,27 @@ document.documentElement.dir = tag === "AR" ? "rtl" : "ltr";
 document.title = t.title;
 document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
 document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
+</script>
+<script>
+// Top buttons turn orange while they are over a light screen (any element marked data-light).
+{
+  const btns = [...document.querySelectorAll(".pg-btn,.home,.pg-link,.lang-btn")];
+  const lights = [...document.querySelectorAll("[data-light]")];
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const rects = lights.map(l => l.getBoundingClientRect());
+    btns.forEach(b => {
+      const r = b.getBoundingClientRect(), y = r.top + r.height / 2;
+      b.classList.toggle("inv", rects.some(q => q.top <= y && q.bottom > y));
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  document.addEventListener("langchange", queue);
+  update();
+}
 </script>
 </body>
 </html>
