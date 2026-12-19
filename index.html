@@ -159,7 +159,7 @@ header .btn::after{content:"";flex:none;width:1.1em;height:1.1em;background:curr
 /* Hero mark + games screen */
 h1{display:flex;align-items:center;gap:2%}
 h1 svg{flex:1 1 0;min-width:0}
-.hero-am{flex:none;width:13.4%;height:auto;aspect-ratio:1;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 clamp(3px,.7vw,12px) 0 rgba(35,16,6,.2))}
+.hero-am{flex:none;width:12.1%;height:auto;aspect-ratio:1;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 clamp(3px,.7vw,12px) 0 rgba(35,16,6,.2))}
 .screen{background:radial-gradient(rgba(255,90,0,.16) 1.6px,transparent 1.8px) 0 0/30px 30px}
 h2{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1}
 .games{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),340px));gap:22px}
@@ -167,6 +167,10 @@ h2{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1}
 .game h3{font-size:clamp(1.9rem,4.6vw,2.6rem)}
 .game::before{content:"";width:44px;height:44px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h4M8 9v4M15 12h.01M18 10h.01'/%3E%3Cpath d='M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.68-7.26A4 4 0 0 0 17.32 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h4M8 9v4M15 12h.01M18 10h.01'/%3E%3Cpath d='M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.68-7.26A4 4 0 0 0 17.32 5z'/%3E%3C/svg%3E") center/contain no-repeat}
 .game:nth-child(even)::before{background:var(--orange)}
+/* Menus scroll, scrollbar hidden */
+.menu{overscroll-behavior:contain;background:linear-gradient(#fff 30%,rgba(255,255,255,0)) top/100% 40px no-repeat local,linear-gradient(rgba(255,255,255,0),#fff 70%) bottom/100% 40px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(35,16,6,.2),transparent) top/100% 12px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(35,16,6,.2),transparent) bottom/100% 12px no-repeat scroll,#fff}
+.menu{scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
 </style>
 <noscript><style>#loader{display:none}</style></noscript>
 </head>
@@ -242,7 +246,28 @@ const langs = [
   { tag: "FR", code: "fr", name: "Français" },
   { tag: "JP", code: "ja", name: "日本語" },
   { tag: "BR", code: "pt-BR", name: "Português" },
-  { tag: "CH", code: "zh", name: "中文" }
+  { tag: "CH", code: "zh", name: "中文" },
+  { tag: "ES", code: "es", name: "Español" },
+  { tag: "DE", code: "de", name: "Deutsch" },
+  { tag: "RU", code: "ru", name: "Русский" },
+  { tag: "HI", code: "hi", name: "हिन्दी" },
+  { tag: "BN", code: "bn", name: "বাংলা" },
+  { tag: "FA", code: "fa", name: "فارسی", dir: "rtl" },
+  { tag: "HE", code: "he", name: "עברית", dir: "rtl" },
+  { tag: "ZG", code: "zgh", name: "ⵜⴰⵎⴰⵣⵉⵖⵜ" },
+  { tag: "AM", code: "am", name: "አማርኛ" },
+  { tag: "SO", code: "so", name: "Soomaali" },
+  { tag: "YU", code: "yue", name: "粵語" },
+  { tag: "BO", code: "bo", name: "བོད་ཡིག" },
+  { tag: "SW", code: "sw", name: "Kiswahili" },
+  { tag: "YO", code: "yo", name: "Yorùbá" },
+  { tag: "IG", code: "ig", name: "Igbo" },
+  { tag: "ZU", code: "zu", name: "isiZulu" },
+  { tag: "ID", code: "id", name: "Bahasa Indonesia" },
+  { tag: "MS", code: "ms", name: "Bahasa Melayu" },
+  { tag: "TL", code: "tl", name: "Tagalog" },
+  { tag: "MI", code: "mi", name: "Te Reo Māori" },
+  { tag: "KO", code: "ko", name: "한국어" }
 ];
 const T = {
   AR: { intro: "اختر لعبة تعجبك حقًا وشغّلها بسهولة في متصفحك.", see: "شاهد الألعاب", play: "العب الآن", devs: "المطورون", home: "ALAYMO، العودة إلى الأعلى", pgBtn: "عرض الألعاب على Playgama", pgMenu: "ألعاب على Playgama", playGame: "العب {name} على Playgama (يفتح في تبويب جديد)", amBtn: "تشغيل صوت النقر", amPause: "إيقاف الموسيقى مؤقتًا", amResume: "متابعة الموسيقى", amStop: "إيقاف الموسيقى", plLink: "افتح Playgama.com (يفتح في تبويب جديد)", lang: "اللغة", loading: "جارٍ التحميل" },
@@ -250,8 +275,30 @@ const T = {
   FR: { intro: "Choisis un jeu qui te plaît vraiment et lance-le facilement dans ton navigateur.", see: "Voir les jeux", play: "Jouer maintenant", devs: "Développeurs", home: "ALAYMO, retour en haut", pgBtn: "Afficher les jeux sur Playgama", pgMenu: "Jeux sur Playgama", playGame: "Jouer à {name} sur Playgama (s'ouvre dans un nouvel onglet)", amBtn: "Jouer un son de clic", amPause: "Mettre la musique en pause", amResume: "Reprendre la musique", amStop: "Arrêter la musique", plLink: "Ouvrir Playgama.com (s'ouvre dans un nouvel onglet)", lang: "Langue", loading: "Chargement" },
   JP: { intro: "本当に好きなゲームを選んで、ブラウザで簡単に起動しよう。", see: "ゲームを見る", play: "今すぐプレイ", devs: "開発者", home: "ALAYMO、ページの先頭へ戻る", pgBtn: "Playgamaのゲームを表示", pgMenu: "Playgamaのゲーム", playGame: "Playgamaで{name}をプレイ（新しいタブで開きます）", amBtn: "クリック音を鳴らす", amPause: "音楽を一時停止", amResume: "音楽を再開", amStop: "音楽を停止", plLink: "Playgama.comを開く（新しいタブで開きます）", lang: "言語", loading: "読み込み中" },
   BR: { intro: "Escolha um jogo de que você realmente gosta e abra-o facilmente no seu navegador.", see: "Ver os jogos", play: "Jogar agora", devs: "Desenvolvedores", home: "ALAYMO, voltar ao topo", pgBtn: "Mostrar jogos no Playgama", pgMenu: "Jogos no Playgama", playGame: "Jogar {name} no Playgama (abre em uma nova aba)", amBtn: "Tocar um som de clique", amPause: "Pausar a música", amResume: "Retomar a música", amStop: "Parar a música", plLink: "Abrir Playgama.com (abre em uma nova aba)", lang: "Idioma", loading: "Carregando" },
-  CH: { intro: "挑选你真正喜欢的游戏，在浏览器中轻松启动。", see: "查看游戏", play: "立即游玩", devs: "开发者", home: "ALAYMO，回到顶部", pgBtn: "显示 Playgama 上的游戏", pgMenu: "Playgama 上的游戏", playGame: "在 Playgama 上玩 {name}（在新标签页中打开）", amBtn: "播放点击音效", amPause: "暂停音乐", amResume: "继续播放音乐", amStop: "停止音乐", plLink: "打开 Playgama.com（在新标签页中打开）", lang: "语言", loading: "加载中" }
+  CH: { intro: "挑选你真正喜欢的游戏，在浏览器中轻松启动。", see: "查看游戏", play: "立即游玩", devs: "开发者", home: "ALAYMO，回到顶部", pgBtn: "显示 Playgama 上的游戏", pgMenu: "Playgama 上的游戏", playGame: "在 Playgama 上玩 {name}（在新标签页中打开）", amBtn: "播放点击音效", amPause: "暂停音乐", amResume: "继续播放音乐", amStop: "停止音乐", plLink: "打开 Playgama.com（在新标签页中打开）", lang: "语言", loading: "加载中" },
+  ES: { intro: "Elige un juego que de verdad te guste y ábrelo fácilmente en tu navegador.", see: "Ver los juegos", play: "Jugar ahora", devs: "Desarrolladores", pgMenu: "Juegos en Playgama", loading: "Cargando" },
+  DE: { intro: "Wähle ein Spiel, das dir wirklich gefällt, und starte es ganz einfach im Browser.", see: "Spiele ansehen", play: "Jetzt spielen", devs: "Entwickler", pgMenu: "Spiele auf Playgama", loading: "Wird geladen" },
+  RU: { intro: "Выберите игру, которая вам по-настоящему нравится, и легко запустите её в браузере.", see: "Смотреть игры", play: "Играть сейчас", devs: "Разработчики", pgMenu: "Игры на Playgama", loading: "Загрузка" },
+  HI: { intro: "अपनी पसंद का कोई गेम चुनें और उसे अपने ब्राउज़र में आसानी से शुरू करें।", see: "गेम देखें", play: "अभी खेलें", devs: "डेवलपर्स", pgMenu: "Playgama पर गेम", loading: "लोड हो रहा है" },
+  BN: { intro: "আপনার পছন্দের একটি গেম বেছে নিন এবং ব্রাউজারে সহজেই চালু করুন।", see: "গেমগুলো দেখুন", play: "এখনই খেলুন", devs: "ডেভেলপার", pgMenu: "Playgama-র গেম", loading: "লোড হচ্ছে" },
+  FA: { intro: "بازی‌ای را که واقعاً دوست دارید انتخاب کنید و به‌راحتی در مرورگرتان اجرا کنید.", see: "دیدن بازی‌ها", play: "همین حالا بازی کنید", devs: "توسعه‌دهندگان", pgMenu: "بازی‌ها در Playgama", loading: "در حال بارگذاری" },
+  HE: { intro: "בחרו משחק שאתם באמת אוהבים והפעילו אותו בקלות בדפדפן.", see: "לצפייה במשחקים", play: "שחקו עכשיו", devs: "מפתחים", pgMenu: "משחקים ב-Playgama", loading: "טוען" },
+  AM: { intro: "የሚወዱትን ጨዋታ ይምረጡ እና በአሳሽዎ ውስጥ በቀላሉ ያስጀምሩት።", see: "ጨዋታዎቹን ይመልከቱ", play: "አሁን ይጫወቱ", devs: "አልሚዎች", pgMenu: "በPlaygama ላይ ያሉ ጨዋታዎች", loading: "በመጫን ላይ" },
+  SO: { intro: "Dooro ciyaar aad runtii jeceshahay oo si fudud ugu bilow browserkaaga.", see: "Arag ciyaaraha", play: "Ciyaar hadda", devs: "Horumariyayaasha", pgMenu: "Ciyaaraha Playgama", loading: "Waa la rarayaa" },
+  YU: { intro: "揀一隻你真心鍾意嘅遊戲，喺瀏覽器度輕鬆開玩。", see: "睇下啲遊戲", play: "即刻玩", devs: "開發者", pgMenu: "Playgama 上嘅遊戲", loading: "載入緊" },
+  BO: { intro: "ཁྱེད་ཀྱིས་ཐག་ཆོད་དགའ་བའི་རྩེད་མོ་ཞིག་འདེམས་ནས། བརྡ་འཚོལ་ཆས་ནང་སླ་པོས་འགོ་འཛུགས།", see: "རྩེད་མོ་ལྟ་རོགས།", play: "ད་ལྟ་རྩེ།", devs: "གསར་སྤེལ་བ།", pgMenu: "Playgama ཐོག་གི་རྩེད་མོ།", loading: "ནང་འཇུག་བྱེད་བཞིན་པ།" },
+  SW: { intro: "Chagua mchezo unaoupenda kweli na uuanzishe kwa urahisi kwenye kivinjari chako.", see: "Tazama michezo", play: "Cheza sasa", devs: "Wasanidi programu", pgMenu: "Michezo kwenye Playgama", loading: "Inapakia" },
+  YO: { intro: "Yan ere tí o fẹ́ràn gan-an, kí o sì ṣí i ní irọ̀rùn nínú ẹ̀rọ aṣàwákiri rẹ.", see: "Wo àwọn eré", play: "Ṣeré báyìí", devs: "Àwọn olùgbéjáde", pgMenu: "Àwọn eré lórí Playgama", loading: "Ń gbé e wọlé" },
+  IG: { intro: "Họrọ egwuregwu ị hụrụ n'anya n'ezie, malite ya n'ụzọ dị mfe na ihe nchọgharị gị.", see: "Lee egwuregwu ndị a", play: "Gbaa ugbu a", devs: "Ndị mmepe", pgMenu: "Egwuregwu na Playgama", loading: "Na-ebugo" },
+  ZU: { intro: "Khetha umdlalo osuthandwa ngempela, uwuqalise kalula kusiphequluli sakho.", see: "Buka imidlalo", play: "Dlala manje", devs: "Abakhi", pgMenu: "Imidlalo ku-Playgama", loading: "Iyalayisha" },
+  ID: { intro: "Pilih game yang benar-benar kamu suka dan jalankan dengan mudah di browser.", see: "Lihat game", play: "Main sekarang", devs: "Pengembang", pgMenu: "Game di Playgama", loading: "Memuat" },
+  MS: { intro: "Pilih permainan yang anda benar-benar suka dan lancarkannya dengan mudah dalam pelayar anda.", see: "Lihat permainan", play: "Main sekarang", devs: "Pembangun", pgMenu: "Permainan di Playgama", loading: "Memuatkan" },
+  TL: { intro: "Pumili ng larong talagang gusto mo at madaling simulan ito sa iyong browser.", see: "Tingnan ang mga laro", play: "Maglaro na", devs: "Mga developer", pgMenu: "Mga laro sa Playgama", loading: "Naglo-load" },
+  MI: { intro: "Kōwhiria he kēmu e tino pai ana ki a koe, ka tīmata māmā i roto i tō pūtirotiro.", see: "Tirohia ngā kēmu", play: "Tākaro āianei", devs: "Ngā kaiwhakawhanake", pgMenu: "Ngā kēmu i Playgama", loading: "E utaina ana" },
+  KO: { intro: "마음에 드는 게임을 골라 브라우저에서 간편하게 실행하세요.", see: "게임 보기", play: "지금 플레이", devs: "개발자", pgMenu: "Playgama 게임", loading: "로딩 중" }
 };
+// Any text missing in a language falls back to English.
+for (const l of langs) T[l.tag] = { ...T.EN, ...T[l.tag] };
 const langList = document.getElementById("lang-list");
 langList.innerHTML = langs.map(l => `<li><button type="button" lang="${l.code}" data-tag="${l.tag}">${l.name}</button></li>`).join("");
 const setLang = tag => {
