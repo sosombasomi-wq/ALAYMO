@@ -102,6 +102,16 @@ svg{direction:ltr}
 @media (max-width:430px){.home{width:120px}}
 @media (max-width:359px){.home{left:16px}.am-btn{top:calc(86px + env(safe-area-inset-top,0px))}}
 @media (prefers-reduced-motion:reduce){.lang-btn,.menu li button{transition:none}}
+.am-btn img{animation:am-spin 3s linear infinite;animation-play-state:paused}
+.am-btn.spinning img{animation-play-state:running}
+@keyframes am-spin{to{transform:rotate(360deg)}}
+.am-ctl{position:fixed;left:22px;top:calc(84px + env(safe-area-inset-top,0px));z-index:5;width:48px;height:48px;padding:0;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:#fff;color:var(--orange);cursor:pointer;transition:background-color .25s,color .25s}
+.am-ctl[hidden]{display:none}
+.am-ctl svg{width:20px;height:20px;fill:currentColor}
+.am-ctl:hover{background:var(--orange);color:#fff}
+.am-ctl[data-state="playing"] .i-play,.am-ctl[data-state="paused"] .i-pause{display:none}
+@media (max-width:359px){.am-ctl{top:calc(154px + env(safe-area-inset-top,0px))}}
+@media (prefers-reduced-motion:reduce){.am-btn img{animation:none}.am-ctl{transition:none}}
 html.loading{overflow:hidden}
 #loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:0 clamp(20px,3vw,48px);background:var(--orange);color:#fff}
 #loader.done{transform:translateY(-100%);transition:transform .8s cubic-bezier(.77,0,.18,1)}
@@ -162,6 +172,7 @@ footer{padding:28px 0;overflow:hidden}
   </div>
 </section>
 <button type="button" class="pg-btn am-btn" aria-label="Play a click sound" data-i18n-aria="amBtn"><img src="am.svg" alt="" onerror="this.replaceWith('AM')"><img class="pg-white" src="am.svg" alt="" onerror="this.remove()"></button>
+<button type="button" class="am-ctl" hidden data-state="playing" aria-label="Pause the music"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
 <a class="home" href="#top" aria-label="ALAYMO, back to top" data-i18n-aria="home"><svg viewBox="0 0 1000 156" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></a>
 <button type="button" class="pg-btn" popovertarget="pg-menu" aria-label="Show games on Playgama" data-i18n-aria="pgBtn"><img src="pg.svg" alt="" onerror="this.replaceWith('PG')"><img class="pg-white" src="pg.svg" alt="" onerror="this.remove()"></button>
 <nav class="menu" id="pg-menu" popover aria-label="Games on Playgama" data-i18n-aria="pgMenu">
@@ -195,12 +206,12 @@ const langs = [
   { tag: "CH", code: "zh", name: "中文" }
 ];
 const T = {
-  AR: { intro: "اختر لعبة تعجبك حقًا وشغّلها بسهولة في متصفحك.", see: "شاهد الألعاب", play: "العب الآن", devs: "المطورون", home: "ALAYMO، العودة إلى الأعلى", pgBtn: "عرض الألعاب على Playgama", pgMenu: "ألعاب على Playgama", playGame: "العب {name} على Playgama (يفتح في تبويب جديد)", amBtn: "تشغيل صوت النقر", lang: "اللغة", loading: "جارٍ التحميل" },
-  EN: { intro: "Pick a game you really like and launch it easily in your browser.", see: "See the games", play: "Play now", devs: "Developers", home: "ALAYMO, back to top", pgBtn: "Show games on Playgama", pgMenu: "Games on Playgama", playGame: "Play {name} on Playgama (opens in a new tab)", amBtn: "Play a click sound", lang: "Language", loading: "Loading" },
-  FR: { intro: "Choisis un jeu qui te plaît vraiment et lance-le facilement dans ton navigateur.", see: "Voir les jeux", play: "Jouer maintenant", devs: "Développeurs", home: "ALAYMO, retour en haut", pgBtn: "Afficher les jeux sur Playgama", pgMenu: "Jeux sur Playgama", playGame: "Jouer à {name} sur Playgama (s'ouvre dans un nouvel onglet)", amBtn: "Jouer un son de clic", lang: "Langue", loading: "Chargement" },
-  JP: { intro: "本当に好きなゲームを選んで、ブラウザで簡単に起動しよう。", see: "ゲームを見る", play: "今すぐプレイ", devs: "開発者", home: "ALAYMO、ページの先頭へ戻る", pgBtn: "Playgamaのゲームを表示", pgMenu: "Playgamaのゲーム", playGame: "Playgamaで{name}をプレイ（新しいタブで開きます）", amBtn: "クリック音を鳴らす", lang: "言語", loading: "読み込み中" },
-  BR: { intro: "Escolha um jogo de que você realmente gosta e abra-o facilmente no seu navegador.", see: "Ver os jogos", play: "Jogar agora", devs: "Desenvolvedores", home: "ALAYMO, voltar ao topo", pgBtn: "Mostrar jogos no Playgama", pgMenu: "Jogos no Playgama", playGame: "Jogar {name} no Playgama (abre em uma nova aba)", amBtn: "Tocar um som de clique", lang: "Idioma", loading: "Carregando" },
-  CH: { intro: "挑选你真正喜欢的游戏，在浏览器中轻松启动。", see: "查看游戏", play: "立即游玩", devs: "开发者", home: "ALAYMO，回到顶部", pgBtn: "显示 Playgama 上的游戏", pgMenu: "Playgama 上的游戏", playGame: "在 Playgama 上玩 {name}（在新标签页中打开）", amBtn: "播放点击音效", lang: "语言", loading: "加载中" }
+  AR: { intro: "اختر لعبة تعجبك حقًا وشغّلها بسهولة في متصفحك.", see: "شاهد الألعاب", play: "العب الآن", devs: "المطورون", home: "ALAYMO، العودة إلى الأعلى", pgBtn: "عرض الألعاب على Playgama", pgMenu: "ألعاب على Playgama", playGame: "العب {name} على Playgama (يفتح في تبويب جديد)", amBtn: "تشغيل صوت النقر", amPause: "إيقاف الموسيقى مؤقتًا", amResume: "متابعة الموسيقى", lang: "اللغة", loading: "جارٍ التحميل" },
+  EN: { intro: "Pick a game you really like and launch it easily in your browser.", see: "See the games", play: "Play now", devs: "Developers", home: "ALAYMO, back to top", pgBtn: "Show games on Playgama", pgMenu: "Games on Playgama", playGame: "Play {name} on Playgama (opens in a new tab)", amBtn: "Play a click sound", amPause: "Pause the music", amResume: "Resume the music", lang: "Language", loading: "Loading" },
+  FR: { intro: "Choisis un jeu qui te plaît vraiment et lance-le facilement dans ton navigateur.", see: "Voir les jeux", play: "Jouer maintenant", devs: "Développeurs", home: "ALAYMO, retour en haut", pgBtn: "Afficher les jeux sur Playgama", pgMenu: "Jeux sur Playgama", playGame: "Jouer à {name} sur Playgama (s'ouvre dans un nouvel onglet)", amBtn: "Jouer un son de clic", amPause: "Mettre la musique en pause", amResume: "Reprendre la musique", lang: "Langue", loading: "Chargement" },
+  JP: { intro: "本当に好きなゲームを選んで、ブラウザで簡単に起動しよう。", see: "ゲームを見る", play: "今すぐプレイ", devs: "開発者", home: "ALAYMO、ページの先頭へ戻る", pgBtn: "Playgamaのゲームを表示", pgMenu: "Playgamaのゲーム", playGame: "Playgamaで{name}をプレイ（新しいタブで開きます）", amBtn: "クリック音を鳴らす", amPause: "音楽を一時停止", amResume: "音楽を再開", lang: "言語", loading: "読み込み中" },
+  BR: { intro: "Escolha um jogo de que você realmente gosta e abra-o facilmente no seu navegador.", see: "Ver os jogos", play: "Jogar agora", devs: "Desenvolvedores", home: "ALAYMO, voltar ao topo", pgBtn: "Mostrar jogos no Playgama", pgMenu: "Jogos no Playgama", playGame: "Jogar {name} no Playgama (abre em uma nova aba)", amBtn: "Tocar um som de clique", amPause: "Pausar a música", amResume: "Retomar a música", lang: "Idioma", loading: "Carregando" },
+  CH: { intro: "挑选你真正喜欢的游戏，在浏览器中轻松启动。", see: "查看游戏", play: "立即游玩", devs: "开发者", home: "ALAYMO，回到顶部", pgBtn: "显示 Playgama 上的游戏", pgMenu: "Playgama 上的游戏", playGame: "在 Playgama 上玩 {name}（在新标签页中打开）", amBtn: "播放点击音效", amPause: "暂停音乐", amResume: "继续播放音乐", lang: "语言", loading: "加载中" }
 };
 const langList = document.getElementById("lang-list");
 langList.innerHTML = langs.map(l => `<li><button type="button" lang="${l.code}" data-tag="${l.tag}">${l.name}</button></li>`).join("");
@@ -212,6 +223,7 @@ const setLang = tag => {
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
   document.querySelectorAll(".game .main").forEach((a, i) => a.setAttribute("aria-label", t.playGame.replace("{name}", games[i].name)));
   langList.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(b.dataset.tag === l.tag)));
+  document.dispatchEvent(new Event("langchange"));
 };
 langList.addEventListener("click", e => {
   const b = e.target.closest("button");
@@ -319,13 +331,36 @@ if (loader) {
 }
 </script>
 <script>
-// Fun button: only plays click.mp3.
+// Fun button: plays click.mp3. Click again to restart it from the start. am.svg spins while it plays.
 {
 const btn = document.querySelector(".am-btn");
-if (btn) {
+const ctl = document.querySelector(".am-ctl");
+if (btn && ctl) {
   const sound = new Audio("click.mp3");
   sound.preload = "auto";
-  btn.addEventListener("click", () => { sound.cloneNode().play().catch(() => {}); });
+  let active = false;
+  const render = () => {
+    const playing = !sound.paused && !sound.ended;
+    btn.classList.toggle("spinning", playing);
+    ctl.hidden = !active;
+    ctl.dataset.state = playing ? "playing" : "paused";
+    const l = langs.find(x => x.code === document.documentElement.lang) || langs[1];
+    ctl.setAttribute("aria-label", T[l.tag][playing ? "amPause" : "amResume"]);
+  };
+  btn.addEventListener("click", () => {
+    active = true;
+    sound.currentTime = 0;
+    sound.play().catch(() => { active = false; render(); });
+    render();
+  });
+  ctl.addEventListener("click", () => {
+    if (sound.paused) sound.play().catch(() => {}); else sound.pause();
+  });
+  sound.addEventListener("play", render);
+  sound.addEventListener("pause", render);
+  sound.addEventListener("ended", () => { active = false; render(); });
+  document.addEventListener("langchange", render);
+  render();
 }
 }
 </script>
