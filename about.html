@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About ALAYMO</title>
+<meta name="description" content="ALAYMO is a small showcase of indie browser games you can play on Playgama.">
+<meta name="theme-color" content="#ff5a00">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cairo:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff5a00;--bg:#fff;--fg:#231006;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Archivo,Cairo,"Arial Black",Arial,sans-serif}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
+.wrap{margin:0 auto;padding:0 clamp(20px,3vw,48px)}
+h1,h2,h3{margin:0}
+svg{direction:ltr}
+
+/* Top buttons: same look as the home page */
+.pg-btn,.home{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));z-index:5;display:grid;place-items:center;border:3px solid #fff;background:#fff;color:var(--orange);text-decoration:none;transition:background-color .25s,color .25s}
+.pg-btn{left:16px;width:60px;height:60px;padding:0;border-radius:50%;font:900 1.2rem Archivo,Arial,sans-serif}
+.pg-btn img{grid-area:1/1;width:34px;height:34px;object-fit:contain;filter:url(#orange);transition:opacity .25s}
+.pg-btn .pg-white{filter:brightness(0) invert(1);opacity:0}
+.home{left:86px;width:160px;height:60px;padding:0 18px;display:flex;align-items:center;border-radius:999px}
+.home svg{width:100%;height:auto;fill:currentColor}
+.home text{font:900 200px Archivo,"Arial Black",sans-serif;font-stretch:125%}
+.pg-btn:hover,.home:hover{background:var(--orange);color:#fff}
+.pg-btn:hover img{opacity:0}
+.pg-btn:hover .pg-white{opacity:1}
+@media (max-width:430px){.home{width:120px}}
+@media (max-width:359px){.home{left:16px}.pg-btn{top:calc(86px + env(safe-area-inset-top,0px))}}
+
+/* Hero */
+header{background:radial-gradient(rgba(255,255,255,.2) 1.6px,transparent 1.8px) 0 0/30px 30px,var(--orange);color:#fff;padding:112px 0 64px}
+h1{display:flex;align-items:center;gap:3%}
+h1 svg{display:block;flex:1 1 0;min-width:0;width:100%;height:auto;overflow:visible;fill:#fff;filter:drop-shadow(0 clamp(3px,.7vw,12px) 0 rgba(35,16,6,.2))}
+h1 text{font:900 200px Archivo,"Arial Black",sans-serif;font-stretch:125%}
+.hero-am{flex:none;position:relative;overflow:hidden;width:9.07%;aspect-ratio:560/772.5;filter:brightness(0) invert(1) drop-shadow(0 clamp(3px,.7vw,12px) 0 rgba(35,16,6,.2))}
+.hero-am img{position:absolute;left:-41.4286%;top:-18.835%;width:182.857%;height:auto;max-width:none}
+.intro{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;margin-top:40px;padding-top:28px;border-top:3px solid #fff}
+.intro p{margin:0;max-width:32ch;font-size:clamp(1.3rem,3.2vw,2rem);line-height:1.2;font-weight:700;text-wrap:balance}
+.btn{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:18px 30px;border-radius:12px;border:3px solid #fff;background:#fff;color:#d94b00;font-weight:800;font-size:1.2rem;text-decoration:none;text-align:center;transition:transform .2s ease,opacity .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none;opacity:.8}
+.btn::after{content:"";flex:none;width:1.1em;height:1.1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+:root[dir="rtl"] .btn::after{transform:scaleX(-1)}
+
+/* About text + facts */
+main{background:radial-gradient(rgba(255,90,0,.16) 1.6px,transparent 1.8px) 0 0/30px 30px;padding:72px 0}
+main h2{text-wrap:balance;font-size:clamp(2.4rem,7vw,4.2rem);font-stretch:125%;font-weight:900;line-height:1;margin-bottom:28px}
+main p{margin:0 0 40px;max-width:46ch;font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.4;font-weight:600;text-wrap:pretty}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),280px));gap:22px}
+.facts li{display:flex;align-items:flex-end;min-height:150px;padding:24px;border:3px solid var(--orange);border-radius:26px;box-shadow:clamp(4px,.6vw,8px) clamp(4px,.6vw,8px) 0 rgba(35,16,6,.16)}
+.facts li:nth-child(odd){background:var(--orange);color:#fff}
+.facts h3{font-size:clamp(1.7rem,4.2vw,2.3rem);font-stretch:75%;font-weight:900;line-height:1;overflow-wrap:break-word}
+
+/* Developers: same block as the home page */
+.devs{padding:72px 0 80px;color:#fff;background:url("bg.png") center/cover no-repeat #1a0f08}
+.devs h2{text-align:center;font-size:clamp(2.4rem,7vw,4.2rem);font-stretch:125%;font-weight:900;line-height:1;margin-bottom:28px;text-wrap:balance}
+.devs ul{list-style:none;max-width:540px;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;text-align:center}
+.devs li{padding:22px 16px;border-radius:18px;background:#fff;color:#231006}
+.devs h3{font-size:1.4rem;line-height:1.15;font-weight:800}
+.devs a{text-decoration:none}
+.devs a:hover{color:#d94b00;text-decoration:underline}
+.devs a:focus-visible{outline-color:#d94b00}
+
+footer{background:var(--orange);color:#fff;padding:28px 0;text-align:center;font-weight:900;font-stretch:125%;font-size:clamp(.9rem,2.4vw,1.2rem);letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pg-btn,.pg-btn img,.home,.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="orange" color-interpolation-filters="sRGB"><feFlood flood-color="#ff5a00"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>
+
+<a class="pg-btn" href="index.html" aria-label="Back to ALAYMO home" data-i18n-aria="back"><img src="am.svg" alt="" onerror="this.replaceWith('AM')"><img class="pg-white" src="am.svg" alt="" onerror="this.remove()"></a>
+<a class="home" href="index.html" aria-label="ALAYMO, home" data-i18n-aria="home"><svg viewBox="0 0 1000 156" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></a>
+
+<header>
+  <div class="wrap">
+    <h1><span class="hero-am"><img src="am.svg" alt="" onerror="this.parentNode.remove()"></span><svg viewBox="0 10 1000 142.25" role="img" aria-label="ALAYMO"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></h1>
+    <div class="intro">
+      <p data-i18n="lead">A small showcase of indie games you can play on Playgama.</p>
+      <a class="btn" href="index.html#games" data-i18n="see">See the games</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h2 data-i18n="title">About ALAYMO</h2>
+    <p data-i18n="body">ALAYMO is a small showcase of indie browser games. Pick a game you like, tap its Playgama button, and it opens ready to play in your browser.</p>
+    <ul class="facts">
+      <li><h3 data-i18n="f1">Indie games</h3></li>
+      <li><h3 data-i18n="f2">On Playgama</h3></li>
+      <li><h3 data-i18n="f3">In your browser</h3></li>
+    </ul>
+  </div>
+</main>
+
+<section class="devs">
+  <div class="wrap">
+    <h2 data-i18n="devs">Developers</h2>
+    <ul>
+      <li><h3><a href="https://newsxd.vercel.app" target="_blank" rel="noopener">Alaadine Jaaouane</a></h3></li>
+      <li><h3>Adam Rami</h3></li>
+    </ul>
+  </div>
+</section>
+
+<footer>ALAYMO GAMES - INDIE GAMES ON PLAYGAMA</footer>
+
+<script>
+// The page follows the language picked on the home page (saved there as "lang").
+// Any language without text here falls back to English. Add one: give it a block in T.
+const T = {
+  EN: { back: "Back to ALAYMO home", home: "ALAYMO, home", lead: "A small showcase of indie games you can play on Playgama.", see: "See the games", title: "About ALAYMO", body: "ALAYMO is a small showcase of indie browser games. Pick a game you like, tap its Playgama button, and it opens ready to play in your browser.", f1: "Indie games", f2: "On Playgama", f3: "In your browser", devs: "Developers" },
+  AR: { back: "العودة إلى ALAYMO", home: "ALAYMO، الصفحة الرئيسية", lead: "واجهة صغيرة لألعاب مستقلة يمكنك لعبها على Playgama.", see: "شاهد الألعاب", title: "عن ALAYMO", body: "ALAYMO واجهة صغيرة لعرض ألعاب متصفح مستقلة. اختر لعبة تعجبك، واضغط على زر Playgama الخاص بها لتفتح جاهزة للعب في متصفحك.", f1: "ألعاب مستقلة", f2: "على Playgama", f3: "في متصفحك", devs: "المطورون" },
+  FR: { back: "Retour à l’accueil ALAYMO", home: "ALAYMO, accueil", lead: "Une petite vitrine de jeux indépendants à jouer sur Playgama.", see: "Voir les jeux", title: "À propos d’ALAYMO", body: "ALAYMO est une petite vitrine de jeux indépendants dans le navigateur. Choisis un jeu qui te plaît, appuie sur son bouton Playgama et il s’ouvre, prêt à jouer dans ton navigateur.", f1: "Jeux indépendants", f2: "Sur Playgama", f3: "Dans ton navigateur", devs: "Développeurs" }
+};
+const CODE = { EN: "en", AR: "ar", FR: "fr" };
+let tag = null;
+try { tag = localStorage.getItem("lang"); } catch (err) {}
+if (!tag) {
+  const n = (navigator.language || "en").slice(0, 2).toLowerCase();
+  tag = n === "ar" ? "AR" : n === "fr" ? "FR" : "EN";
+}
+if (!T[tag]) tag = "EN";
+const t = { ...T.EN, ...T[tag] };
+document.documentElement.lang = CODE[tag];
+document.documentElement.dir = tag === "AR" ? "rtl" : "ltr";
+document.title = t.title;
+document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
+</script>
+</body>
+</html>
