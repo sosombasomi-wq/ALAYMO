@@ -225,6 +225,12 @@ main footer .marquee{font-size:clamp(1.5rem,3.4vw,2.6rem)}
 header{position:relative}
 .marquee.band.hero{position:absolute;left:0;right:0;bottom:0;margin:0;background:#fff;color:var(--orange)}
 .marquee.band.hero .marquee-group span::after{background:var(--orange)}
+/* Assets button, sits next to the language button */
+.assets-btn{right:156px;text-decoration:none}
+.assets-btn svg{width:30px;height:30px}
+@media (max-width:700px){.assets-btn{right:16px;top:calc(86px + env(safe-area-inset-top,0px));width:48px;height:48px}.assets-btn svg{width:26px;height:26px}}
+@media (max-width:640px){.assets-btn{right:206px}}
+@media (max-width:359px){.assets-btn{right:16px;top:calc(146px + env(safe-area-inset-top,0px))}}
 </style>
 <noscript><style>#loader{display:none}</style></noscript>
 </head>
@@ -276,6 +282,7 @@ header{position:relative}
   <ul id="pg-menu-list"></ul>
 </nav>
 <button type="button" class="lang-btn" popovertarget="lang-menu" aria-label="Language" data-i18n-aria="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></button>
+<a class="lang-btn assets-btn" href="assets.html" aria-label="Brand assets" data-i18n-aria="assetsLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m9 13 3 3 3-3"/></svg></a>
 <nav class="menu lang-menu" id="lang-menu" popover aria-label="Language" data-i18n-aria="lang">
   <ul id="lang-list"></ul>
 </nav>
@@ -374,9 +381,9 @@ const langs = [
   { tag: "KO", code: "ko", name: "한국어" }
 ];
 const T = {
-  AR: { more: "ترقبوا المزيد!", soon: "قريبًا", intro: "اختر لعبة تعجبك حقًا وشغّلها بسهولة في متصفحك.", see: "شاهد الألعاب", play: "العب الآن", devs: "المطورون", home: "ALAYMO، العودة إلى الأعلى", pgBtn: "عرض الألعاب على Playgama", pgMenu: "ألعاب على Playgama", playGame: "العب {name} على Playgama (يفتح في تبويب جديد)", aboutLink: "حول", plLink: "افتح Playgama.com (يفتح في تبويب جديد)", lang: "اللغة", loading: "جارٍ التحميل" },
-  EN: { more: "Stay tuned for more!", soon: "Coming soon", intro: "Pick a game you really like and launch it easily in your browser.", see: "See the games", play: "Play now", devs: "Developers", home: "ALAYMO, back to top", pgBtn: "Show games on Playgama", pgMenu: "Games on Playgama", playGame: "Play {name} on Playgama (opens in a new tab)", aboutLink: "About", plLink: "Open Playgama.com (opens in a new tab)", lang: "Language", loading: "Loading" },
-  FR: { more: "Restez connectés pour plus !", soon: "Bientôt disponible", intro: "Choisis un jeu qui te plaît vraiment et lance-le facilement dans ton navigateur.", see: "Voir les jeux", play: "Jouer maintenant", devs: "Développeurs", home: "ALAYMO, retour en haut", pgBtn: "Afficher les jeux sur Playgama", pgMenu: "Jeux sur Playgama", playGame: "Jouer à {name} sur Playgama (s'ouvre dans un nouvel onglet)", aboutLink: "À propos", plLink: "Ouvrir Playgama.com (s'ouvre dans un nouvel onglet)", lang: "Langue", loading: "Chargement" },
+  AR: { assetsLink: "ملفات الهوية", more: "ترقبوا المزيد!", soon: "قريبًا", intro: "اختر لعبة تعجبك حقًا وشغّلها بسهولة في متصفحك.", see: "شاهد الألعاب", play: "العب الآن", devs: "المطورون", home: "ALAYMO، العودة إلى الأعلى", pgBtn: "عرض الألعاب على Playgama", pgMenu: "ألعاب على Playgama", playGame: "العب {name} على Playgama (يفتح في تبويب جديد)", aboutLink: "حول", plLink: "افتح Playgama.com (يفتح في تبويب جديد)", lang: "اللغة", loading: "جارٍ التحميل" },
+  EN: { assetsLink: "Brand assets", more: "Stay tuned for more!", soon: "Coming soon", intro: "Pick a game you really like and launch it easily in your browser.", see: "See the games", play: "Play now", devs: "Developers", home: "ALAYMO, back to top", pgBtn: "Show games on Playgama", pgMenu: "Games on Playgama", playGame: "Play {name} on Playgama (opens in a new tab)", aboutLink: "About", plLink: "Open Playgama.com (opens in a new tab)", lang: "Language", loading: "Loading" },
+  FR: { assetsLink: "Ressources de marque", more: "Restez connectés pour plus !", soon: "Bientôt disponible", intro: "Choisis un jeu qui te plaît vraiment et lance-le facilement dans ton navigateur.", see: "Voir les jeux", play: "Jouer maintenant", devs: "Développeurs", home: "ALAYMO, retour en haut", pgBtn: "Afficher les jeux sur Playgama", pgMenu: "Jeux sur Playgama", playGame: "Jouer à {name} sur Playgama (s'ouvre dans un nouvel onglet)", aboutLink: "À propos", plLink: "Ouvrir Playgama.com (s'ouvre dans un nouvel onglet)", lang: "Langue", loading: "Chargement" },
   JP: { more: "お楽しみに！", soon: "近日公開", intro: "本当に好きなゲームを選んで、ブラウザで簡単に起動しよう。", see: "ゲームを見る", play: "今すぐプレイ", devs: "開発者", home: "ALAYMO、ページの先頭へ戻る", pgBtn: "Playgamaのゲームを表示", pgMenu: "Playgamaのゲーム", playGame: "Playgamaで{name}をプレイ（新しいタブで開きます）", aboutLink: "概要", plLink: "Playgama.comを開く（新しいタブで開きます）", lang: "言語", loading: "読み込み中" },
   BR: { more: "Fique ligado para mais!", soon: "Em breve", intro: "Escolha um jogo de que você realmente gosta e abra-o facilmente no seu navegador.", see: "Ver os jogos", play: "Jogar agora", devs: "Desenvolvedores", home: "ALAYMO, voltar ao topo", pgBtn: "Mostrar jogos no Playgama", pgMenu: "Jogos no Playgama", playGame: "Jogar {name} no Playgama (abre em uma nova aba)", aboutLink: "Sobre", plLink: "Abrir Playgama.com (abre em uma nova aba)", lang: "Idioma", loading: "Carregando" },
   CH: { more: "敬请期待更多！", soon: "即将推出", intro: "挑选你真正喜欢的游戏，在浏览器中轻松启动。", see: "查看游戏", play: "立即游玩", devs: "开发者", home: "ALAYMO，回到顶部", pgBtn: "显示 Playgama 上的游戏", pgMenu: "Playgama 上的游戏", playGame: "在 Playgama 上玩 {name}（在新标签页中打开）", aboutLink: "关于", plLink: "打开 Playgama.com（在新标签页中打开）", lang: "语言", loading: "加载中" },
