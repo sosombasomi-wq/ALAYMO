@@ -192,14 +192,15 @@ h2{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1}
 .dots{display:none}
 @media (min-width:701px){
 /* Small cards, as tall as their content */
-.games{grid-template-columns:repeat(auto-fill,260px);gap:20px}
+.games{display:flex;flex-wrap:wrap;gap:20px}
+.game{flex:0 0 280px}
 .game{min-height:0;padding:22px;gap:14px}
 .game h3{font-size:1.6rem}
 }
 @media (max-width:700px){
 .games{--pad:clamp(20px,3vw,48px);display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad) 22px}
 .games::-webkit-scrollbar{display:none}
-.game{flex:0 0 min(74vw,280px);min-height:0;padding:22px;gap:14px;scroll-snap-align:start}
+.game{flex:0 0 min(80vw,300px);min-height:0;padding:22px;gap:14px;scroll-snap-align:start}
 .game h3{font-size:1.6rem}
 .dots{display:flex;justify-content:center;gap:8px}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--orange);opacity:.28;transition:opacity .2s,transform .2s}
@@ -231,6 +232,70 @@ header{position:relative}
 @media (max-width:700px){.assets-btn{right:16px;top:calc(86px + env(safe-area-inset-top,0px));width:48px;height:48px}.assets-btn svg{width:26px;height:26px}}
 @media (max-width:640px){.assets-btn{right:206px}}
 @media (max-width:359px){.assets-btn{right:16px;top:calc(146px + env(safe-area-inset-top,0px))}}
+/* Genre chip, short description, share button, social links, toast */
+.genres{display:flex;flex-wrap:wrap;gap:6px}
+.genre{padding:3px 9px;border:2px solid currentColor;border-radius:999px;font-weight:800;font-size:.7rem;line-height:1.4;text-transform:uppercase;white-space:nowrap}
+.desc{margin:0;font-weight:700;font-size:.95rem;line-height:1.3;text-wrap:pretty}
+.links>.main{flex:1 0 auto}
+.links>.share{flex:0 0 auto}
+.game .share{padding:11px 14px;background:transparent;font:inherit;cursor:pointer}
+.share svg,.play svg{display:block;width:24px;height:24px}
+.game:nth-child(odd) .share{color:#fff;border-color:#fff}
+.game:nth-child(even) .share{color:var(--orange);border-color:var(--orange)}
+.game:nth-child(odd) .share:hover{background:#fff;color:#d94b00}
+.game:nth-child(even) .share:hover{background:var(--orange);color:#fff}
+.social-wrap{margin:36px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.social-wrap[hidden]{display:none}
+.follow{margin:0;font-weight:800;font-size:1.1rem}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.devs .social a{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--orange);transition:background-color .25s,color .25s}
+.devs .social a:hover{background:var(--orange);color:#fff;text-decoration:none}
+.social svg{width:26px;height:26px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:120;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:999px;background:#231006;color:#fff;font-weight:800;text-align:center;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.devs .social a,#toast{transition:none}}
+.links{gap:8px}
+.links>.play{flex:0 0 auto;font-family:inherit;cursor:pointer}
+.game .play{padding:11px 14px}
+.links .main img{flex:none;max-width:none}
+/* Card with the play icon: Playgama, play and share on one row, same sizes as the other cards. The script grows the card only if the logo needs it. */
+.links.has-wv{flex-wrap:nowrap}
+.game:nth-child(odd) .play{background:#fff;border-color:#fff;color:#d94b00}
+.game:nth-child(even) .play{background:var(--orange);border-color:var(--orange);color:#fff}
+.webview{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);border:0;background:#000;overflow:hidden}
+.webview::backdrop{background:#000}
+.webview iframe{display:block;width:100%;height:100%;border:0}
+.wv-close{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top,0px));z-index:2;width:44px;height:44px;padding:0;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:var(--orange);color:#fff;cursor:pointer}
+.wv-close svg{width:22px;height:22px}
+.wv-close:hover{background:#d94b00;border-color:#d94b00}
+html:has(.webview[open]){overflow:hidden}
+/* Start animation: am.svg pops in, the ALAYMO wordmark fills, then the orange screen slides up */
+.wv-intro{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(rgba(255,255,255,.2) 1.6px,transparent 1.8px) 0 0/30px 30px,var(--orange)}
+.wv-intro[hidden]{display:none}
+.wv-row{display:flex;align-items:center;gap:3%;width:min(86vw,760px)}
+.wv-intro .hero-am{opacity:0}
+.wv-word{position:relative;flex:1 1 0;min-width:0;filter:drop-shadow(0 clamp(3px,.7vw,12px) 0 rgba(35,16,6,.2))}
+.wv-word svg{display:block;width:100%;height:auto;overflow:visible}
+.wv-word .solid{position:absolute;inset:0;clip-path:inset(0 100% 0 0);fill:#fff}
+.wv-word .ghost{fill:rgba(255,255,255,.28)}
+.wv-word text{font:900 200px Archivo,"Arial Black",sans-serif;font-stretch:125%}
+.wv-intro.go .hero-am{animation:wvpop .6s cubic-bezier(.34,1.56,.64,1) both}
+.wv-intro.go .solid{animation:wvfill 1.2s .3s cubic-bezier(.6,0,.2,1) forwards}
+.wv-intro.out{transform:translateY(-100%);transition:transform .7s cubic-bezier(.77,0,.18,1)}
+@keyframes wvpop{from{transform:scale(.4) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes wvfill{to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.wv-intro .hero-am{opacity:1}.wv-intro.go .hero-am{animation:none}.wv-intro.go .solid{animation:none;clip-path:none}.wv-intro.out{transition:none}}
+/* Badges at the top of a card: pg.svg and playgama.svg side by side (same colors as before) */
+.badges{display:flex;align-items:center;gap:12px;align-self:flex-start;max-width:100%;min-width:0}
+.badges .pg-ico{flex:none;align-self:auto}
+.badges .pg-word{height:26px;flex:0 1 auto;min-width:0;object-fit:contain}
+/* Privacy policy button, next to the assets button */
+.privacy-btn{right:226px;text-decoration:none}
+.privacy-btn svg{width:30px;height:30px}
+@media (max-width:760px){.privacy-btn{right:16px;top:calc(86px + env(safe-area-inset-top,0px));width:48px;height:48px}.privacy-btn svg{width:26px;height:26px}}
+@media (max-width:700px){.privacy-btn{right:74px}}
+@media (max-width:640px){.privacy-btn{right:264px}}
+@media (max-width:359px){.privacy-btn{right:74px;top:calc(146px + env(safe-area-inset-top,0px))}}
 </style>
 <noscript><style>#loader{display:none}</style></noscript>
 </head>
@@ -271,6 +336,10 @@ header{position:relative}
       <li><h3><a href="https://newsxd.vercel.app" target="_blank" rel="noopener">Alaadine Jaaouane</a></h3></li>
       <li><h3>Adam Rami</h3></li>
     </ul>
+    <div class="social-wrap" id="social-wrap" hidden>
+      <p class="follow" data-i18n="follow">Follow ALAYMO</p>
+      <div class="social" id="social"></div>
+    </div>
   </div>
 </section>
 <a class="pg-btn am-btn" href="about.html" aria-label="About" data-i18n-aria="aboutLink"><img src="am.svg" alt="" onerror="this.replaceWith('AM')"><img class="pg-white" src="am.svg" alt="" onerror="this.remove()"></a>
@@ -283,6 +352,7 @@ header{position:relative}
 </nav>
 <button type="button" class="lang-btn" popovertarget="lang-menu" aria-label="Language" data-i18n-aria="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></button>
 <a class="lang-btn assets-btn" href="assets.html" aria-label="Brand assets" data-i18n-aria="assetsLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m9 13 3 3 3-3"/></svg></a>
+<a class="lang-btn assets-btn privacy-btn" href="https://newsxd.vercel.app/privacy_terms" target="_blank" rel="noopener" data-warn aria-label="Privacy policy" data-i18n-aria="privacyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></a>
 <nav class="menu lang-menu" id="lang-menu" popover aria-label="Language" data-i18n-aria="lang">
   <ul id="lang-list"></ul>
 </nav>
@@ -294,23 +364,70 @@ header{position:relative}
     <a class="btn go" id="leave-go" href="#" target="_blank" rel="noopener" data-i18n="holdGo">Continue</a>
   </div>
 </dialog>
+<dialog class="leave" id="warn" aria-labelledby="warn-title" aria-describedby="warn-text">
+  <h2 id="warn-title" data-i18n="warnTitle">WARNING</h2>
+  <p id="warn-text" data-i18n="warnText">This page contains legal content and is not suitable for children.</p>
+  <div class="leave-actions">
+    <button type="button" class="btn stay" data-i18n="warnCancel">Cancel</button>
+    <a class="btn go" id="warn-go" href="#" target="_blank" rel="noopener" data-i18n="holdGo">Continue</a>
+  </div>
+</dialog>
+<dialog class="webview" id="webview" aria-label="Game">
+  <button type="button" class="wv-close" aria-label="Close" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <iframe id="wv-frame" title="" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope; clipboard-write" allowfullscreen sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups allow-modals allow-downloads"></iframe>
+  <div class="wv-intro" id="wv-intro" hidden aria-hidden="true">
+    <div class="wv-row">
+      <span class="hero-am"><img src="am.svg" alt="" onerror="this.parentNode.remove()"></span>
+      <div class="wv-word">
+        <svg class="ghost" viewBox="0 10 1000 142.25" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg>
+        <svg class="solid" viewBox="0 10 1000 142.25" aria-hidden="true"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 // Zid l’al3ab hna.
 const games = [
-  { name: "Save the Dog: Crazy Bee Rescue", playgama: "https://playgama.ai/play/6wicukhs2eln6c" },
-  { name: "Escape If You Can", playgama: "https://playgama.ai/play/lk27fkck7dqq2x" },
-  // A game without a playgama link shows a "Coming soon" label. When it is live, add playgama: "link".
-  { name: "Cat Disco!", playgama: "https://playgama.com/game/hq2oyifwsko4wy" },
-  { name: "Keyboard Escape: +1 Speed Obby", playgama: "https://playgama.com/game/swmuh4kp44vwqc" },
-  { name: "HexSort: Nuts & Bolts Puzzle", playgama: "https://playgama.com/game/xwocogygacwt5n" }
+  // webview: optional link; adds a play-icon button that runs the game inside the site.
+  // genre: one or more of puzzle, adventure, casual, arcade, roblox, horror (use a list for several). desc: one short line per language (a missing language shows English).
+  { name: "Save the Dog: Crazy Bee Rescue", playgama: "https://playgama.ai/play/6wicukhs2eln6c", genre: "puzzle", desc: { EN: "Protect the dog from the angry bees.", AR: "احمِ الكلب من النحل الغاضب.", FR: "Protège le chien des abeilles en colère." } },
+  { name: "Escape If You Can", playgama: "https://playgama.ai/play/lk27fkck7dqq2x", webview: "https://eiyc.vercel.app/", genre: ["adventure", "horror"], desc: { EN: "Find the way out before it is too late.", AR: "اعثر على طريق الخروج قبل فوات الأوان.", FR: "Trouve la sortie avant qu’il ne soit trop tard." } },
+  { name: "Cat Disco!", playgama: "https://playgama.com/game/hq2oyifwsko4wy", genre: ["casual", "arcade"], desc: { EN: "A colorful dance party full of cats.", AR: "حفلة رقص ملوّنة مليئة بالقطط.", FR: "Une fête dansante colorée pleine de chats." } },
+  { name: "Keyboard Escape: +1 Speed Obby", playgama: "https://playgama.com/game/swmuh4kp44vwqc", genre: ["arcade", "roblox"], desc: { EN: "Dash through the obby course and keep getting faster.", AR: "اندفع عبر مضمار الـ Obby وازدد سرعة باستمرار.", FR: "Fonce à travers le parcours obby et deviens toujours plus rapide." } },
+  { name: "HexSort: Nuts & Bolts Puzzle", playgama: "https://playgama.com/game/xwocogygacwt5n", genre: "puzzle", desc: { EN: "Sort the nuts and bolts and solve every puzzle.", AR: "رتّب الصواميل والبراغي وحلّ كل أحجية.", FR: "Trie les écrous et les boulons et résous chaque casse-tête." } }
+  // To add a "Coming soon" card, add a line such as { name: "Game name" } with no playgama link. When it is live, add playgama: "link", genre and desc.
 ];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-document.getElementById("list").innerHTML = games.map(g =>
-  `<article class="game">${g.playgama ? `<img class="pg-ico" src="pg.svg" alt="" onerror="this.remove()">` : ""}<h3>${esc(g.name)}</h3><div class="links">${g.playgama ? `<a class="btn main" href="${esc(g.playgama)}" target="_blank" rel="noopener" data-leave><img src="playgama.svg" alt="" onerror="this.replaceWith('Playgama')"></a>` : `<span class="btn soon" data-i18n="soon">Coming soon</span>`}</div></article>`
+const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
+const chips = g => { const a = [].concat(g.genre || []); return a.length ? `<div class="genres">${a.map(k => `<span class="genre" data-i18n="g_${k}"></span>`).join("")}</div>` : ""; };
+document.getElementById("list").innerHTML = games.map((g, i) =>
+  `<article class="game">${g.playgama ? `<div class="badges"><img class="pg-ico" src="pg.svg" alt="" onerror="this.remove()"><img class="pg-ico pg-word" src="playgama.svg" alt="" onerror="this.remove()"></div>` : ""}<h3>${esc(g.name)}</h3>${chips(g)}${g.desc ? `<p class="desc" data-gd="${i}"></p>` : ""}<div class="links${g.webview ? " has-wv" : ""}">${g.playgama ? `<a class="btn main" href="${esc(g.playgama)}" target="_blank" rel="noopener" data-leave><img src="playgama.svg" alt="" onerror="this.replaceWith('Playgama')"></a>${g.webview ? `<button type="button" class="btn play" data-w="${i}">${PLAY_ICON}</button>` : ""}<button type="button" class="btn share" data-i="${i}">${SHARE_ICON}</button>` : `<span class="btn soon" data-i18n="soon">Coming soon</span>`}</div></article>`
 ).join("");
 document.getElementById("pg-menu-list").innerHTML = '<li class="menu-title" data-i18n="pgMenu"></li>' + games.filter(g => g.playgama).map(g =>
   `<li><a href="${esc(g.playgama)}" target="_blank" rel="noopener" data-leave>${esc(g.name)}</a></li>`
 ).join("");
+
+// Contact links in the Developers section. Fill in your own addresses; an empty one is not shown.
+const social = [
+  { name: "Instagram", url: "" }, // e.g. https://instagram.com/yourname
+  { name: "YouTube", url: "" },   // e.g. https://youtube.com/@yourchannel
+  { name: "Email", url: "" }      // e.g. hello@yourdomain.com
+];
+{
+const paths = {
+  Instagram: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+  YouTube: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+  Email: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'
+};
+const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[n]}</svg>`;
+const html = social.filter(x => x.url).map(x => x.name === "Email"
+  ? `<a href="mailto:${esc(x.url)}" data-i18n-aria="mail">${svg(x.name)}</a>`
+  : `<a href="${esc(x.url)}" target="_blank" rel="noopener" data-leave aria-label="${x.name}">${svg(x.name)}</a>`).join("");
+document.getElementById("social").innerHTML = html;
+document.getElementById("social-wrap").hidden = !html;
+}
 
 // Dots under the phone carousel follow the card that is in view.
 {
@@ -381,9 +498,9 @@ const langs = [
   { tag: "KO", code: "ko", name: "한국어" }
 ];
 const T = {
-  AR: { assetsLink: "ملفات الهوية", more: "ترقبوا المزيد!", soon: "قريبًا", intro: "اختر لعبة تعجبك حقًا وشغّلها بسهولة في متصفحك.", see: "شاهد الألعاب", play: "العب الآن", devs: "المطورون", home: "ALAYMO، العودة إلى الأعلى", pgBtn: "عرض الألعاب على Playgama", pgMenu: "ألعاب على Playgama", playGame: "العب {name} على Playgama (يفتح في تبويب جديد)", aboutLink: "حول", plLink: "افتح Playgama.com (يفتح في تبويب جديد)", lang: "اللغة", loading: "جارٍ التحميل" },
-  EN: { assetsLink: "Brand assets", more: "Stay tuned for more!", soon: "Coming soon", intro: "Pick a game you really like and launch it easily in your browser.", see: "See the games", play: "Play now", devs: "Developers", home: "ALAYMO, back to top", pgBtn: "Show games on Playgama", pgMenu: "Games on Playgama", playGame: "Play {name} on Playgama (opens in a new tab)", aboutLink: "About", plLink: "Open Playgama.com (opens in a new tab)", lang: "Language", loading: "Loading" },
-  FR: { assetsLink: "Ressources de marque", more: "Restez connectés pour plus !", soon: "Bientôt disponible", intro: "Choisis un jeu qui te plaît vraiment et lance-le facilement dans ton navigateur.", see: "Voir les jeux", play: "Jouer maintenant", devs: "Développeurs", home: "ALAYMO, retour en haut", pgBtn: "Afficher les jeux sur Playgama", pgMenu: "Jeux sur Playgama", playGame: "Jouer à {name} sur Playgama (s'ouvre dans un nouvel onglet)", aboutLink: "À propos", plLink: "Ouvrir Playgama.com (s'ouvre dans un nouvel onglet)", lang: "Langue", loading: "Chargement" },
+  AR: { assetsLink: "ملفات الهوية", more: "ترقبوا المزيد!", soon: "قريبًا", intro: "اختر لعبة تعجبك حقًا وشغّلها بسهولة في متصفحك.", see: "شاهد الألعاب", play: "العب الآن", devs: "المطورون", home: "ALAYMO، العودة إلى الأعلى", pgBtn: "عرض الألعاب على Playgama", pgMenu: "ألعاب على Playgama", playGame: "العب {name} على Playgama (يفتح في تبويب جديد)", aboutLink: "حول", plLink: "افتح Playgama.com (يفتح في تبويب جديد)", lang: "اللغة", loading: "جارٍ التحميل", shareGame: "شارك {name}", shareText: "تعال العب {name} معي! ALAYMO", copied: "تم نسخ الرابط", follow: "تابع ALAYMO", mail: "راسلنا", g_puzzle: "أحجية", g_adventure: "مغامرة", g_casual: "ترفيهية", g_arcade: "أركيد", g_roblox: "أسلوب روبلوكس", g_horror: "رعب", close: "إغلاق", playHere: "العب {name} هنا", privacyLink: "سياسة الخصوصية", warnTitle: "تحذير", warnText: "هذه الصفحة تحتوي على محتوى قانوني وغير مناسبة للأطفال.", warnCancel: "إلغاء" },
+  EN: { assetsLink: "Brand assets", more: "Stay tuned for more!", soon: "Coming soon", intro: "Pick a game you really like and launch it easily in your browser.", see: "See the games", play: "Play now", devs: "Developers", home: "ALAYMO, back to top", pgBtn: "Show games on Playgama", pgMenu: "Games on Playgama", playGame: "Play {name} on Playgama (opens in a new tab)", aboutLink: "About", plLink: "Open Playgama.com (opens in a new tab)", lang: "Language", loading: "Loading", shareGame: "Share {name}", shareText: "Come play {name} with me! ALAYMO", copied: "Link copied", follow: "Follow ALAYMO", mail: "Email us", g_puzzle: "Puzzle", g_adventure: "Adventure", g_casual: "Casual", g_arcade: "Arcade", g_roblox: "Roblox style", g_horror: "Horror", close: "Close", playHere: "Play {name} here", privacyLink: "Privacy policy", warnTitle: "WARNING", warnText: "This page contains legal content and is not suitable for children.", warnCancel: "Cancel" },
+  FR: { assetsLink: "Ressources de marque", more: "Restez connectés pour plus !", soon: "Bientôt disponible", intro: "Choisis un jeu qui te plaît vraiment et lance-le facilement dans ton navigateur.", see: "Voir les jeux", play: "Jouer maintenant", devs: "Développeurs", home: "ALAYMO, retour en haut", pgBtn: "Afficher les jeux sur Playgama", pgMenu: "Jeux sur Playgama", playGame: "Jouer à {name} sur Playgama (s'ouvre dans un nouvel onglet)", aboutLink: "À propos", plLink: "Ouvrir Playgama.com (s'ouvre dans un nouvel onglet)", lang: "Langue", loading: "Chargement", shareGame: "Partager {name}", shareText: "Viens jouer à {name} avec moi ! ALAYMO", copied: "Lien copié", follow: "Suivez ALAYMO", mail: "Nous écrire", g_puzzle: "Puzzle", g_adventure: "Aventure", g_casual: "Casual", g_arcade: "Arcade", g_roblox: "Style Roblox", g_horror: "Horreur", close: "Fermer", playHere: "Jouer à {name} ici", privacyLink: "Politique de confidentialité", warnTitle: "ATTENTION", warnText: "Cette page contient un contenu juridique et ne convient pas aux enfants.", warnCancel: "Annuler" },
   JP: { more: "お楽しみに！", soon: "近日公開", intro: "本当に好きなゲームを選んで、ブラウザで簡単に起動しよう。", see: "ゲームを見る", play: "今すぐプレイ", devs: "開発者", home: "ALAYMO、ページの先頭へ戻る", pgBtn: "Playgamaのゲームを表示", pgMenu: "Playgamaのゲーム", playGame: "Playgamaで{name}をプレイ（新しいタブで開きます）", aboutLink: "概要", plLink: "Playgama.comを開く（新しいタブで開きます）", lang: "言語", loading: "読み込み中" },
   BR: { more: "Fique ligado para mais!", soon: "Em breve", intro: "Escolha um jogo de que você realmente gosta e abra-o facilmente no seu navegador.", see: "Ver os jogos", play: "Jogar agora", devs: "Desenvolvedores", home: "ALAYMO, voltar ao topo", pgBtn: "Mostrar jogos no Playgama", pgMenu: "Jogos no Playgama", playGame: "Jogar {name} no Playgama (abre em uma nova aba)", aboutLink: "Sobre", plLink: "Abrir Playgama.com (abre em uma nova aba)", lang: "Idioma", loading: "Carregando" },
   CH: { more: "敬请期待更多！", soon: "即将推出", intro: "挑选你真正喜欢的游戏，在浏览器中轻松启动。", see: "查看游戏", play: "立即游玩", devs: "开发者", home: "ALAYMO，回到顶部", pgBtn: "显示 Playgama 上的游戏", pgMenu: "Playgama 上的游戏", playGame: "在 Playgama 上玩 {name}（在新标签页中打开）", aboutLink: "关于", plLink: "打开 Playgama.com（在新标签页中打开）", lang: "语言", loading: "加载中" },
@@ -426,6 +543,7 @@ for (const k in W) Object.assign(T[k], W[k]);
 for (const l of langs) T[l.tag] = { ...T.EN, ...T[l.tag] };
 const langList = document.getElementById("lang-list");
 langList.innerHTML = langs.map(l => `<li><button type="button" lang="${l.code}" data-tag="${l.tag}">${l.name}</button></li>`).join("");
+let curTag = "EN";
 const setLang = tag => {
   const l = langs.find(x => x.tag === tag) || langs.find(x => x.tag === "EN"), t = T[l.tag];
   document.documentElement.lang = l.code;
@@ -436,6 +554,10 @@ const setLang = tag => {
   document.getElementById("leave-text").innerHTML = esc(t.holdText).replace(/ALAYMO/g, '<a href="about.html">ALAYMO</a>');
   const live = games.filter(g => g.playgama);
   document.querySelectorAll(".game .main").forEach((a, i) => a.setAttribute("aria-label", t.playGame.replace("{name}", live[i].name)));
+  document.querySelectorAll("[data-gd]").forEach(el => { const d = games[el.dataset.gd].desc; el.textContent = d[l.tag] || d.EN; });
+  document.querySelectorAll(".share").forEach(b => { const x = t.shareGame.replace("{name}", games[b.dataset.i].name); b.setAttribute("aria-label", x); b.title = x; });
+  document.querySelectorAll(".play").forEach(b => { const x = t.playHere.replace("{name}", games[b.dataset.w].name); b.setAttribute("aria-label", x); b.title = x; });
+  curTag = l.tag;
   langList.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(b.dataset.tag === l.tag)));
   document.dispatchEvent(new Event("langchange"));
 };
@@ -454,6 +576,70 @@ if (!start) {
   start = m ? m.tag : "EN";
 }
 setLang(start);
+
+// Share button on every card: the phone share sheet, or the link is copied when the browser has none.
+{
+const toast = document.getElementById("toast");
+let timer;
+const say = msg => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("show"), 2200); };
+document.getElementById("list").addEventListener("click", async e => {
+  const b = e.target.closest(".share");
+  if (!b) return;
+  const g = games[b.dataset.i], t = T[curTag];
+  const data = { title: g.name, text: t.shareText.replace("{name}", g.name), url: g.playgama };
+  if (navigator.share) {
+    try { await navigator.share(data); return; } catch (err) { if (err && err.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(g.playgama); say(t.copied); } catch (err) { say(g.playgama); }
+});
+
+// The play icon runs the game in a full screen frame inside the site. Closing it stops the game.
+const wv = document.getElementById("webview"), frame = document.getElementById("wv-frame"), intro = document.getElementById("wv-intro");
+let run = 0;
+document.getElementById("list").addEventListener("click", e => {
+  const b = e.target.closest(".play");
+  if (!b) return;
+  const g = games[b.dataset.w];
+  if (typeof wv.showModal !== "function") { window.open(g.webview, "_blank", "noopener"); return; }
+  frame.title = g.name;
+  wv.setAttribute("aria-label", g.name);
+  wv.showModal();
+  // Start animation. It lasts at least 1.8 seconds and waits for the game to load, then slides away.
+  const id = ++run, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  intro.className = "wv-intro";
+  intro.hidden = false;
+  void intro.offsetWidth;
+  intro.classList.add("go");
+  const wait = new Promise(r => setTimeout(r, calm ? 200 : 1800));
+  const loaded = new Promise(r => { frame.onload = r; setTimeout(r, 6000); });
+  frame.src = g.webview;
+  Promise.all([wait, loaded]).then(() => {
+    if (id !== run) return;
+    intro.classList.add("out");
+    frame.focus();
+    setTimeout(() => { if (id === run) intro.hidden = true; }, calm ? 0 : 800);
+  });
+});
+wv.querySelector(".wv-close").addEventListener("click", () => wv.close());
+wv.addEventListener("close", () => { run++; frame.onload = null; frame.src = "about:blank"; });
+}
+
+// The card with the play icon grows only as much as needed, so Playgama, play and share stay on one row and the logo keeps its size.
+{
+const fit = () => document.querySelectorAll(".links.has-wv").forEach(l => {
+  const card = l.closest(".game"), kids = [...l.children];
+  card.style.flex = "";
+  kids.forEach(k => { k.style.flex = "0 0 auto"; });
+  const need = kids.reduce((a, k) => a + k.getBoundingClientRect().width, 0) + (parseFloat(getComputedStyle(l).columnGap) || 0) * (kids.length - 1);
+  kids.forEach(k => { k.style.flex = ""; });
+  const over = need - l.clientWidth;
+  if (over > 1) card.style.flex = "0 0 " + Math.ceil(card.getBoundingClientRect().width + over) + "px";
+});
+fit();
+addEventListener("load", fit);
+addEventListener("resize", fit);
+if (document.fonts) document.fonts.ready.then(fit);
+}
 
 // Smooth page-to-page glide for mouse and trackpad. Change DURATION to make it slower or faster.
 {
@@ -476,7 +662,7 @@ const glide = to => {
   requestAnimationFrame(step);
 };
 addEventListener("wheel", e => {
-  if (!mq.matches || e.ctrlKey || e.target.closest(".menu") || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  if (!mq.matches || e.ctrlKey || e.target.closest(".menu,.webview") || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
   const now = performance.now(), gap = now - last;
   last = now;
   if (busy || (locked && gap < 200)) { e.preventDefault(); return; }
@@ -564,6 +750,41 @@ if (loader) {
     try { document.getElementById("pg-menu").hidePopover(); } catch (err) {}
     if (typeof dlg.showModal !== "function") {
       // Very old browsers without <dialog>: plain confirm box with the same text.
+      if (confirm(dlg.querySelector("h2").textContent + "\n\n" + dlg.querySelector("p").textContent)) window.open(url, "_blank", "noopener");
+      return;
+    }
+    go.href = url;
+    if (!dlg.open) dlg.showModal();
+  };
+  document.addEventListener("click", ask, true);
+  document.addEventListener("auxclick", ask, true);
+  dlg.querySelector(".stay").addEventListener("click", () => dlg.close());
+  go.addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => {
+    if (e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+}
+</script>
+<script>
+// The privacy policy button shows WARNING first. The real address is kept in data-url until you press Continue.
+{
+  const dlg = document.getElementById("warn");
+  const go = document.getElementById("warn-go");
+  const link = document.querySelector("a[data-warn]");
+  if (link) {
+    link.dataset.url = link.href;
+    link.setAttribute("href", "#");
+    link.removeAttribute("target");
+  }
+  const ask = e => {
+    const a = e.target.closest && e.target.closest("a[data-warn]");
+    if (!a) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const url = a.dataset.url;
+    if (typeof dlg.showModal !== "function") {
       if (confirm(dlg.querySelector("h2").textContent + "\n\n" + dlg.querySelector("p").textContent)) window.open(url, "_blank", "noopener");
       return;
     }
