@@ -16,6 +16,12 @@
 <meta name="twitter:image" content="https://alaymo-app.vercel.app/ws.jpeg">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="application-name" content="ALAYMO">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ALAYMO">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="ALAYMO is an orange and white game showcase website. Visitors pick a browser game and open it through a quick link to Playgama. It has a large ALAYMO wordmark set in Archivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -296,6 +302,12 @@ html:has(.webview[open]){overflow:hidden}
 @media (max-width:700px){.privacy-btn{right:74px}}
 @media (max-width:640px){.privacy-btn{right:264px}}
 @media (max-width:359px){.privacy-btn{right:74px;top:calc(146px + env(safe-area-inset-top,0px))}}
+/* Install button (PWA) */
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+header .install{background:transparent;color:#fff;border-color:#fff;cursor:pointer;font-family:inherit}
+header .install[hidden]{display:none}
+header .install:hover{background:#fff;color:#d94b00}
+header .install::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M5 21h14'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M5 21h14'/%3E%3C/svg%3E")}
 </style>
 <noscript><style>#loader{display:none}</style></noscript>
 </head>
@@ -311,7 +323,10 @@ html:has(.webview[open]){overflow:hidden}
     <h1><span class="hero-am"><img src="am.svg" alt="" onerror="this.parentNode.remove()"></span><svg viewBox="0 10 1000 142.25" role="img" aria-label="ALAYMO"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ALAYMO</text></svg></h1>
     <div class="intro">
       <p data-i18n="intro">Pick a game you really like and launch it easily in your browser.</p>
-      <a class="btn" href="#games" data-i18n="see">See the games</a>
+      <div class="actions">
+        <a class="btn" href="#games" data-i18n="see">See the games</a>
+        <button type="button" class="btn install" id="install" data-i18n="install">Install the app</button>
+      </div>
     </div>
   </div>
 </header>
@@ -356,6 +371,14 @@ html:has(.webview[open]){overflow:hidden}
 <nav class="menu lang-menu" id="lang-menu" popover aria-label="Language" data-i18n-aria="lang">
   <ul id="lang-list"></ul>
 </nav>
+<dialog class="leave" id="ios-install" aria-labelledby="ios-title">
+  <h2 id="ios-title" data-i18n="install">Install the app</h2>
+  <p id="ios-text" data-i18n="installIos" hidden>Tap the Share button, then choose “Add to Home Screen”.</p>
+  <p id="menu-text" data-i18n="installMenu" hidden>Open your browser menu (⋮), then choose “Install app” or “Add to Home Screen”.</p>
+  <div class="leave-actions">
+    <button type="button" class="btn go" id="ios-close" data-i18n="close">Close</button>
+  </div>
+</dialog>
 <dialog class="leave" id="leave" aria-labelledby="leave-title" aria-describedby="leave-text">
   <h2 id="leave-title" data-i18n="holdTitle">HOLD UP!</h2>
   <p id="leave-text" data-i18n="holdText">You are about to leave our website. ALAYMO is not responsible for the content of any linked website that is not operated by ALAYMO.</p>
@@ -539,6 +562,49 @@ const W = {
   CH: { holdTitle: "等一下！", holdText: "你即将离开我们的网站。ALAYMO 对并非由 ALAYMO 运营的任何链接网站的内容概不负责。", holdStay: "留在这里", holdGo: "继续" }
 };
 for (const k in W) Object.assign(T[k], W[k]);
+const IN = {
+  EN: { install: "Install the app", installIos: "Tap the Share button, then choose “Add to Home Screen”." },
+  FR: { install: "Installer l’application", installIos: "Appuie sur le bouton Partager, puis choisis « Sur l’écran d’accueil »." },
+  AR: { install: "ثبّت التطبيق", installIos: "اضغط على زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية»." },
+  ES: { install: "Instalar la app", installIos: "Toca el botón Compartir y elige «Añadir a pantalla de inicio»." },
+  DE: { install: "App installieren", installIos: "Tippe auf „Teilen“ und wähle „Zum Home-Bildschirm“." },
+  BR: { install: "Instalar o app", installIos: "Toque no botão Compartilhar e escolha “Adicionar à Tela de Início”." },
+  RU: { install: "Установить приложение", installIos: "Нажмите кнопку «Поделиться», затем выберите «На экран “Домой”»." },
+  JP: { install: "アプリをインストール", installIos: "共有ボタンをタップし、「ホーム画面に追加」を選んでください。" },
+  CH: { install: "安装应用", installIos: "点按“分享”按钮，然后选择“添加到主屏幕”。" },
+  YU: { install: "安裝應用程式" },
+  HI: { install: "ऐप इंस्टॉल करें", installIos: "शेयर बटन पर टैप करें, फिर “होम स्क्रीन में जोड़ें” चुनें।" },
+  BN: { install: "অ্যাপ ইনস্টল করুন" },
+  FA: { install: "نصب برنامه", installIos: "روی دکمه اشتراک‌گذاری بزنید و «افزودن به صفحه اصلی» را انتخاب کنید." },
+  HE: { install: "התקנת האפליקציה", installIos: "יש להקיש על כפתור השיתוף ולבחור ״הוספה למסך הבית״." },
+  KO: { install: "앱 설치", installIos: "공유 버튼을 누른 다음 “홈 화면에 추가”를 선택하세요." },
+  ID: { install: "Pasang aplikasi", installIos: "Ketuk tombol Bagikan, lalu pilih “Tambah ke Layar Utama”." },
+  MS: { install: "Pasang aplikasi" },
+  TL: { install: "I-install ang app" },
+  SW: { install: "Sakinisha programu" },
+  ZU: { install: "Faka uhlelo lokusebenza" },
+  MI: { install: "Tāuta te taupānga" },
+  AM: { install: "መተግበሪያውን ጫን" },
+  SO: { install: "Ku rakib app-ka" }
+};
+for (const k in IN) Object.assign(T[k], IN[k]);
+const IM = {
+  EN: { installMenu: "Open your browser menu (⋮), then choose “Install app” or “Add to Home Screen”." },
+  FR: { installMenu: "Ouvre le menu du navigateur (⋮), puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil »." },
+  AR: { installMenu: "افتح قائمة المتصفح (⋮)، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»." },
+  ES: { installMenu: "Abre el menú del navegador (⋮) y elige «Instalar aplicación» o «Añadir a la pantalla de inicio»." },
+  DE: { installMenu: "Öffne das Browsermenü (⋮) und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“." },
+  BR: { installMenu: "Abra o menu do navegador (⋮) e escolha “Instalar app” ou “Adicionar à tela inicial”." },
+  RU: { installMenu: "Откройте меню браузера (⋮) и выберите «Установить приложение» или «Добавить на главный экран»." },
+  JP: { installMenu: "ブラウザのメニュー（⋮）を開き、「アプリをインストール」または「ホーム画面に追加」を選んでください。" },
+  CH: { installMenu: "打开浏览器菜单（⋮），然后选择“安装应用”或“添加到主屏幕”。" },
+  HI: { installMenu: "ब्राउज़र का मेनू (⋮) खोलें, फिर “ऐप इंस्टॉल करें” या “होम स्क्रीन पर जोड़ें” चुनें।" },
+  FA: { installMenu: "منوی مرورگر (⋮) را باز کنید و «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کنید." },
+  HE: { installMenu: "יש לפתוח את תפריט הדפדפן (⋮) ולבחור ״התקנת האפליקציה״ או ״הוספה למסך הבית״." },
+  KO: { installMenu: "브라우저 메뉴(⋮)를 연 다음 “앱 설치” 또는 “홈 화면에 추가”를 선택하세요." },
+  ID: { installMenu: "Buka menu browser (⋮), lalu pilih “Instal aplikasi” atau “Tambahkan ke layar utama”." }
+};
+for (const k in IM) Object.assign(T[k], IM[k]);
 // Any text missing in a language falls back to English.
 for (const l of langs) T[l.tag] = { ...T.EN, ...T[l.tag] };
 const langList = document.getElementById("lang-list");
@@ -828,6 +894,48 @@ if (loader) {
 {
 const fine = matchMedia("(hover:hover) and (pointer:fine)");
 addEventListener("contextmenu", e => { if (fine.matches) e.preventDefault(); });
+}
+</script>
+<script>
+// Install button: always visible, except when the app is already installed.
+// Chrome/Edge/Android: opens the real install prompt. Anywhere else: shows the steps.
+{
+  const btn = document.getElementById("install");
+  const dlg = document.getElementById("ios-install");
+  const standalone = matchMedia("(display-mode: standalone)");
+  const isInstalled = () => standalone.matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let saved = null;
+  btn.hidden = isInstalled();
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); saved = e; });
+  btn.addEventListener("click", async () => {
+    if (saved) {
+      const ev = saved;
+      saved = null;
+      try { ev.prompt(); await ev.userChoice; } catch (err) {}
+      return;
+    }
+    if (typeof dlg.showModal !== "function" || dlg.open) return;
+    document.getElementById("ios-text").hidden = !isIOS;
+    document.getElementById("menu-text").hidden = isIOS;
+    dlg.showModal();
+  });
+  addEventListener("appinstalled", () => { saved = null; btn.hidden = true; });
+  standalone.addEventListener("change", () => { if (isInstalled()) btn.hidden = true; });
+  document.getElementById("ios-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => {
+    if (e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+}
+</script>
+<script>
+// PWA: the service worker lets ALAYMO open offline and be installed on the home screen.
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
 }
 </script>
 </body>
