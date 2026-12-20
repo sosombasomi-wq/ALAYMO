@@ -220,21 +220,6 @@ main footer .marquee{font-size:clamp(1.5rem,3.4vw,2.6rem)}
 header{position:relative}
 .marquee.band.hero{position:absolute;left:0;right:0;bottom:0;margin:0;background:#fff;color:var(--orange)}
 .marquee.band.hero .marquee-group span::after{background:var(--orange)}
-/* Cursor: a flat arrow with a black outline. No shadow, no glow. Orange over white surfaces, white over orange surfaces.
-   A surface only sets --ca (arrow for the page without JS) and --cur (colour the animated cursor reads). */
-:root{--arrow-o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 32 32'%3E%3Cpath d='M5 3v22l6-5.5 4.2 8.5 4.4-2-4-8.4h7.9z' fill='%23ff5a00' stroke='%23000' stroke-width='3' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") 4 2,auto;--arrow-w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 32 32'%3E%3Cpath d='M5 3v22l6-5.5 4.2 8.5 4.4-2-4-8.4h7.9z' fill='%23fff' stroke='%23000' stroke-width='3' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") 4 2,auto;--ca:var(--arrow-o);--cur:#ff5a00}
-#loader,header,footer,.devs,.marquee.band,.marquee.more,.game:nth-child(odd),.game:nth-child(even) .main,:is(.pg-btn,.home,.pg-link,.lang-btn):is(:hover,.inv),.menu li :is(a,button):hover,.leave .go{--ca:var(--arrow-w);--cur:#fff}
-header .btn,.marquee.band.hero,.game:nth-child(odd) .main,.devs li{--ca:var(--arrow-o);--cur:#ff5a00}
-html,:where(#loader,header,footer,.devs,.marquee.band,.marquee.more,.game:nth-child(odd),.devs li,.marquee.band.hero){cursor:var(--ca)}
-:root :is(a,button,.btn,[popovertarget]){cursor:var(--ca)}
-.leave::backdrop{cursor:var(--arrow-w)}
-/* Animated cursor (mouse only). The system cursor is hidden, so the system can never add its own pointer shadow. */
-html.has-cur,html.has-cur *,html.has-cur .leave::backdrop{cursor:none !important}
-#cur{inset:auto;left:0;top:0;width:0;height:0;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;color:#ff5a00;transition:color .25s,opacity .2s;will-change:transform}
-#cur.off{opacity:0}
-#cur svg{position:absolute;left:-4px;top:-2px;fill:currentColor;stroke:#000;stroke-width:3;stroke-linejoin:round;paint-order:stroke;transform-origin:4px 2px;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
-#cur.down svg{transform:scale(.8)}
-@media (prefers-reduced-motion:reduce){#cur,#cur svg{transition:none}}
 </style>
 <noscript><style>#loader{display:none}</style></noscript>
 </head>
@@ -297,7 +282,6 @@ html.has-cur,html.has-cur *,html.has-cur .leave::backdrop{cursor:none !important
     <a class="btn go" id="leave-go" href="#" target="_blank" rel="noopener" data-i18n="holdGo">Continue</a>
   </div>
 </dialog>
-<div id="cur" popover="manual" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32"><path d="M5 3v22l6-5.5 4.2 8.5 4.4-2-4-8.4h7.9z"/></svg></div>
 <script>
 // Zid l’al3ab hna.
 const games = [
@@ -604,53 +588,6 @@ if (loader) {
   addEventListener("resize", queue);
   document.addEventListener("langchange", queue);
   update();
-}
-</script>
-<script>
-// Animated cursor. The arrow takes the colour of the surface under the mouse (--cur) and dips a little on left click.
-{
-const cur = document.getElementById("cur");
-if (cur && typeof cur.showPopover === "function" && matchMedia("(hover:hover) and (pointer:fine)").matches) {
-  const root = document.documentElement;
-  root.classList.add("has-cur");
-  let x = 0, y = 0, shown = false, queued = false;
-  const lift = () => { try { cur.hidePopover(); cur.showPopover(); } catch (err) {} };
-  const update = () => {
-    queued = false;
-    const t = document.elementFromPoint(x, y);
-    let c = "#ff5a00";
-    if (t) c = getComputedStyle(t).getPropertyValue("--cur").trim() || c;
-    const d = document.querySelector("dialog[open]");
-    if (d) {
-      const r = d.getBoundingClientRect();
-      if (x < r.left || x > r.right || y < r.top || y > r.bottom) c = "#fff";
-    }
-    cur.style.color = c;
-  };
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse") return;
-    x = e.clientX; y = e.clientY;
-    if (!shown) {
-      try { cur.showPopover(); shown = true; } catch (err) { root.classList.remove("has-cur"); return; }
-    }
-    cur.classList.remove("off");
-    if (!(e.buttons & 1)) cur.classList.remove("down");
-    cur.style.transform = "translate3d(" + x + "px," + y + "px,0)";
-    queue();
-  }, { passive: true });
-  addEventListener("scroll", queue, { passive: true });
-  // Press animation: left button only. Right click and middle click do nothing to the cursor.
-  addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0) cur.classList.add("down"); }, true);
-  addEventListener("pointerup", e => { if (e.button === 0) cur.classList.remove("down"); }, true);
-  addEventListener("pointercancel", () => cur.classList.remove("down"), true);
-  addEventListener("blur", () => cur.classList.remove("down"));
-  root.addEventListener("mouseleave", () => cur.classList.add("off"));
-  // Menus and the warning box open in the top layer, so the cursor is lifted above them each time.
-  document.addEventListener("toggle", e => { if (shown && e.target !== cur && e.newState === "open") lift(); }, true);
-  const dlg = document.getElementById("leave");
-  if (dlg) new MutationObserver(() => { if (shown && dlg.open) lift(); }).observe(dlg, { attributes: true, attributeFilter: ["open"] });
-}
 }
 </script>
 <script>
