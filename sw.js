@@ -1,6 +1,6 @@
 // ALAYMO service worker: works offline after the first visit.
 // Bump VERSION whenever you change any file listed in PRECACHE so everyone gets the update.
-const VERSION = "alaymo-v2";
+const VERSION = "alaymo-v4";
 const SHELL = VERSION + "-shell";
 const RUNTIME = VERSION + "-runtime";
 
@@ -10,8 +10,6 @@ const PRECACHE = [
   "about.html",
   "manifest.json",
   "icon.png",
-  "icon-192.png",
-  "icon-512.png",
   "am.svg",
   "pg.svg",
   "playgama.svg",
