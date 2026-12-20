@@ -52,6 +52,10 @@ h2{text-wrap:balance;font-size:clamp(2rem,6vw,3.5rem);font-stretch:125%;font-wei
 .links>*{flex:1 1 170px}
 .game:nth-child(odd) .main{background:#fff;border-color:#fff;color:#d94b00}
 .game:nth-child(even) .main{background:var(--orange);border-color:var(--orange);color:#fff}
+.game .soon{cursor:default;user-select:none;border-style:dashed;background:transparent}
+.game .soon:hover{transform:none}
+.game:nth-child(odd) .soon{border-color:#fff;color:#fff}
+.game:nth-child(even) .soon{border-color:var(--orange);color:var(--orange)}
 footer{background:var(--orange);padding:32px 0 20px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn:hover,.btn:active{transform:none;transition:none}}
 .pg-btn{position:fixed;right:16px;top:calc(16px + env(safe-area-inset-top,0px));z-index:5;width:60px;height:60px;padding:0;display:grid;place-items:center;border-radius:50%;border:0;background:#fff;color:var(--orange);font:900 1.2rem Archivo,Arial,sans-serif;cursor:pointer}
@@ -177,6 +181,43 @@ h2{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1}
 .pg-link.inv .pl-ico img{opacity:0}
 .pg-link.inv .pl-ico .pl-white{opacity:1}
 @media (prefers-reduced-motion:reduce){.pg-btn,.home,.pg-link,.lang-btn{transition:none}}
+/* Game cards. Phone: swipe left and right like an ad carousel. PC: tall 9:16 cards like Steam. */
+.dots{display:none}
+@media (min-width:701px){
+/* Small cards, as tall as their content */
+.games{grid-template-columns:repeat(auto-fill,260px);gap:20px}
+.game{min-height:0;padding:22px;gap:14px}
+.game h3{font-size:1.6rem}
+}
+@media (max-width:700px){
+.games{--pad:clamp(20px,3vw,48px);display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad) 22px}
+.games::-webkit-scrollbar{display:none}
+.game{flex:0 0 min(74vw,280px);min-height:0;padding:22px;gap:14px;scroll-snap-align:start}
+.game h3{font-size:1.6rem}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--orange);opacity:.28;transition:opacity .2s,transform .2s}
+.dots i.on{opacity:1;transform:scale(1.25)}
+}
+@media (prefers-reduced-motion:reduce){.dots i{transition:none}}
+/* Games on Playgama band, above the cards */
+main footer{margin:4px calc(clamp(20px,3vw,48px) * -1) 26px;padding:14px 0}
+main footer .marquee{font-size:clamp(1.5rem,3.4vw,2.6rem)}
+/* Playgama logo instead of the controller icon, and the "Stay tuned" card */
+.game::before{display:none}
+.game .pg-ico{display:block;align-self:flex-start;height:44px;width:auto;max-width:100%}
+.game:nth-child(odd) .pg-ico{filter:brightness(0) invert(1)}
+.game:nth-child(even) .pg-ico{filter:url(#orange)}
+#games{position:relative;padding-bottom:100px}
+.marquee.more{position:absolute;left:0;right:0;bottom:0;margin:0;padding:14px 0;background:var(--orange);color:#fff;font-size:clamp(1.5rem,3.4vw,2.6rem)}
+@media (prefers-reduced-motion:reduce){.marquee.more .marquee-group span:not(:first-child){display:none}}
+/* Extra bands, same look and size as the ALAYMO GAMES band */
+.marquee.band{margin:18px calc(clamp(20px,3vw,48px) * -1) 0;padding:14px 0;background:var(--orange);color:#fff;font-size:clamp(1.5rem,3.4vw,2.6rem)}
+.marquee.band.top{margin:0 calc(clamp(20px,3vw,48px) * -1) 22px}
+.marquee.rev .marquee-track{animation-direction:reverse}
+@media (prefers-reduced-motion:reduce){.marquee.band .marquee-group span.rep{display:none}}
+header{position:relative}
+.marquee.band.hero{position:absolute;left:0;right:0;bottom:0;margin:0;background:#fff;color:var(--orange)}
+.marquee.band.hero .marquee-group span::after{background:var(--orange)}
 </style>
 <noscript><style>#loader{display:none}</style></noscript>
 </head>
@@ -199,14 +240,16 @@ h2{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1}
 <div class="screen">
 <main id="games" class="wrap" data-light>
   <h2 data-i18n="play">Play now</h2>
-  <div class="games" id="list"></div>
-  <noscript><p>Turn on JavaScript to see the games.</p></noscript>
-</main>
-<footer>
+  <footer>
   <div class="marquee" role="img" aria-label="ALAYMO GAMES - INDIE GAMES ON PLAYGAMA">
     <div class="marquee-track"><div class="marquee-group"><span>ALAYMO GAMES - INDIE GAMES ON PLAYGAMA</span><span>ALAYMO GAMES - INDIE GAMES ON PLAYGAMA</span></div><div class="marquee-group"><span>ALAYMO GAMES - INDIE GAMES ON PLAYGAMA</span><span>ALAYMO GAMES - INDIE GAMES ON PLAYGAMA</span></div></div>
   </div>
 </footer>
+    <div class="games" id="list"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="marquee more" role="img" aria-label="Stay tuned for more!" data-i18n-aria="more"><div class="marquee-track"><div class="marquee-group"><span data-i18n="more">Stay tuned for more!</span><span data-i18n="more">Stay tuned for more!</span><span data-i18n="more">Stay tuned for more!</span><span data-i18n="more">Stay tuned for more!</span><span data-i18n="more">Stay tuned for more!</span><span data-i18n="more">Stay tuned for more!</span></div><div class="marquee-group"><span data-i18n="more">Stay tuned for more!</span><span data-i18n="more">Stay tuned for more!</span><span data-i18n="more">Stay tuned for more!</span><span data-i18n="more">Stay tuned for more!</span><span data-i18n="more">Stay tuned for more!</span><span data-i18n="more">Stay tuned for more!</span></div></div></div>
+  <noscript><p>Turn on JavaScript to see the games.</p></noscript>
+</main>
 </div>
 <section class="devs">
   <div class="wrap">
@@ -241,15 +284,57 @@ h2{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1}
 // Zid l’al3ab hna.
 const games = [
   { name: "Save the Dog: Crazy Bee Rescue", playgama: "https://playgama.ai/play/6wicukhs2eln6c" },
-  { name: "Escape If You Can", playgama: "https://playgama.ai/play/lk27fkck7dqq2x" }
+  { name: "Escape If You Can", playgama: "https://playgama.ai/play/lk27fkck7dqq2x" },
+  // A game without a playgama link shows a "Coming soon" label. When it is live, add playgama: "link".
+  { name: "Cat Disco!", playgama: "https://playgama.com/game/hq2oyifwsko4wy" },
+  { name: "Keyboard Escape: +1 Speed Obby", playgama: "https://playgama.com/game/swmuh4kp44vwqc" },
+  { name: "HexSort: Nuts & Bolts Puzzle", playgama: "https://playgama.com/game/xwocogygacwt5n" }
 ];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 document.getElementById("list").innerHTML = games.map(g =>
-  `<article class="game"><h3>${esc(g.name)}</h3><div class="links"><a class="btn main" href="${esc(g.playgama)}" target="_blank" rel="noopener" data-leave><img src="playgama.svg" alt="" onerror="this.replaceWith('Playgama')"></a></div></article>`
+  `<article class="game">${g.playgama ? `<img class="pg-ico" src="pg.svg" alt="" onerror="this.remove()">` : ""}<h3>${esc(g.name)}</h3><div class="links">${g.playgama ? `<a class="btn main" href="${esc(g.playgama)}" target="_blank" rel="noopener" data-leave><img src="playgama.svg" alt="" onerror="this.replaceWith('Playgama')"></a>` : `<span class="btn soon" data-i18n="soon">Coming soon</span>`}</div></article>`
 ).join("");
-document.getElementById("pg-menu-list").innerHTML = '<li class="menu-title" data-i18n="pgMenu"></li>' + games.map(g =>
+document.getElementById("pg-menu-list").innerHTML = '<li class="menu-title" data-i18n="pgMenu"></li>' + games.filter(g => g.playgama).map(g =>
   `<li><a href="${esc(g.playgama)}" target="_blank" rel="noopener" data-leave>${esc(g.name)}</a></li>`
 ).join("");
+
+// Dots under the phone carousel follow the card that is in view.
+{
+const list = document.getElementById("list"), dots = document.getElementById("dots");
+list.style.setProperty("--n", games.length);
+dots.innerHTML = [...list.children].map(() => "<i></i>").join("");
+let queued = false;
+const mark = () => {
+  queued = false;
+  const cards = list.children;
+  if (cards.length < 2) return;
+  const step = Math.abs(cards[1].offsetLeft - cards[0].offsetLeft);
+  const atEnd = Math.abs(list.scrollLeft) + list.clientWidth >= list.scrollWidth - 2;
+  const on = atEnd ? cards.length - 1 : Math.min(cards.length - 1, Math.round(Math.abs(list.scrollLeft) / step));
+  [...dots.children].forEach((d, n) => d.classList.toggle("on", n === on));
+};
+list.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+addEventListener("resize", mark);
+mark();
+}
+
+// Extra bands, same look as the ALAYMO GAMES band. Change the words here. "top" bands go above Play now, "bottom" bands at the end of the screen, "hero" bands at the bottom of the first screen (white).
+{
+const bands = [
+  { where: "top", words: ["PLAY NOW", "FUN ZONE", "KEEP PLAYING"], rev: true },
+  { where: "hero", sets: 1, words: ["YOU MAKE THE WORLD BRIGHTER", "WE MADE THESE GAMES WITH LOVE FOR YOU", "YOUR SMILE IS OUR FAVORITE HIGH SCORE", "YOU DESERVE A MOMENT OF HAPPINESS", "EVERY GAME HERE IS A LITTLE HUG FOR YOU", "THANK YOU FOR BEING YOU"] }
+];
+const section = document.getElementById("games");
+bands.forEach(b => {
+  const set = cls => b.words.map(w => `<span${cls}>${w}</span>`).join("");
+  const group = '<div class="marquee-group">' + Array.from({ length: b.sets || 3 }, (_, i) => set(i ? ' class="rep"' : "")).join("") + "</div>";
+  const el = document.createElement("div");
+  el.className = "marquee band " + b.where + (b.rev ? " rev" : "");
+  el.setAttribute("aria-hidden", "true");
+  el.innerHTML = '<div class="marquee-track">' + group + group + "</div>";
+  if (b.where === "hero") document.querySelector("header").append(el); else if (b.where === "top") section.prepend(el); else section.append(el);
+});
+}
 
 // Languages. Add a new one: put it in `langs` and give it a block in `T`.
 const langs = [
@@ -282,19 +367,19 @@ const langs = [
   { tag: "KO", code: "ko", name: "한국어" }
 ];
 const T = {
-  AR: { intro: "اختر لعبة تعجبك حقًا وشغّلها بسهولة في متصفحك.", see: "شاهد الألعاب", play: "العب الآن", devs: "المطورون", home: "ALAYMO، العودة إلى الأعلى", pgBtn: "عرض الألعاب على Playgama", pgMenu: "ألعاب على Playgama", playGame: "العب {name} على Playgama (يفتح في تبويب جديد)", aboutLink: "حول", plLink: "افتح Playgama.com (يفتح في تبويب جديد)", lang: "اللغة", loading: "جارٍ التحميل" },
-  EN: { intro: "Pick a game you really like and launch it easily in your browser.", see: "See the games", play: "Play now", devs: "Developers", home: "ALAYMO, back to top", pgBtn: "Show games on Playgama", pgMenu: "Games on Playgama", playGame: "Play {name} on Playgama (opens in a new tab)", aboutLink: "About", plLink: "Open Playgama.com (opens in a new tab)", lang: "Language", loading: "Loading" },
-  FR: { intro: "Choisis un jeu qui te plaît vraiment et lance-le facilement dans ton navigateur.", see: "Voir les jeux", play: "Jouer maintenant", devs: "Développeurs", home: "ALAYMO, retour en haut", pgBtn: "Afficher les jeux sur Playgama", pgMenu: "Jeux sur Playgama", playGame: "Jouer à {name} sur Playgama (s'ouvre dans un nouvel onglet)", aboutLink: "À propos", plLink: "Ouvrir Playgama.com (s'ouvre dans un nouvel onglet)", lang: "Langue", loading: "Chargement" },
-  JP: { intro: "本当に好きなゲームを選んで、ブラウザで簡単に起動しよう。", see: "ゲームを見る", play: "今すぐプレイ", devs: "開発者", home: "ALAYMO、ページの先頭へ戻る", pgBtn: "Playgamaのゲームを表示", pgMenu: "Playgamaのゲーム", playGame: "Playgamaで{name}をプレイ（新しいタブで開きます）", aboutLink: "概要", plLink: "Playgama.comを開く（新しいタブで開きます）", lang: "言語", loading: "読み込み中" },
-  BR: { intro: "Escolha um jogo de que você realmente gosta e abra-o facilmente no seu navegador.", see: "Ver os jogos", play: "Jogar agora", devs: "Desenvolvedores", home: "ALAYMO, voltar ao topo", pgBtn: "Mostrar jogos no Playgama", pgMenu: "Jogos no Playgama", playGame: "Jogar {name} no Playgama (abre em uma nova aba)", aboutLink: "Sobre", plLink: "Abrir Playgama.com (abre em uma nova aba)", lang: "Idioma", loading: "Carregando" },
-  CH: { intro: "挑选你真正喜欢的游戏，在浏览器中轻松启动。", see: "查看游戏", play: "立即游玩", devs: "开发者", home: "ALAYMO，回到顶部", pgBtn: "显示 Playgama 上的游戏", pgMenu: "Playgama 上的游戏", playGame: "在 Playgama 上玩 {name}（在新标签页中打开）", aboutLink: "关于", plLink: "打开 Playgama.com（在新标签页中打开）", lang: "语言", loading: "加载中" },
-  ES: { intro: "Elige un juego que de verdad te guste y ábrelo fácilmente en tu navegador.", see: "Ver los juegos", play: "Jugar ahora", devs: "Desarrolladores", pgMenu: "Juegos en Playgama", loading: "Cargando" },
-  DE: { intro: "Wähle ein Spiel, das dir wirklich gefällt, und starte es ganz einfach im Browser.", see: "Spiele ansehen", play: "Jetzt spielen", devs: "Entwickler", pgMenu: "Spiele auf Playgama", loading: "Wird geladen" },
-  RU: { intro: "Выберите игру, которая вам по-настоящему нравится, и легко запустите её в браузере.", see: "Смотреть игры", play: "Играть сейчас", devs: "Разработчики", pgMenu: "Игры на Playgama", loading: "Загрузка" },
-  HI: { intro: "अपनी पसंद का कोई गेम चुनें और उसे अपने ब्राउज़र में आसानी से शुरू करें।", see: "गेम देखें", play: "अभी खेलें", devs: "डेवलपर्स", pgMenu: "Playgama पर गेम", loading: "लोड हो रहा है" },
-  BN: { intro: "আপনার পছন্দের একটি গেম বেছে নিন এবং ব্রাউজারে সহজেই চালু করুন।", see: "গেমগুলো দেখুন", play: "এখনই খেলুন", devs: "ডেভেলপার", pgMenu: "Playgama-র গেম", loading: "লোড হচ্ছে" },
-  FA: { intro: "بازی‌ای را که واقعاً دوست دارید انتخاب کنید و به‌راحتی در مرورگرتان اجرا کنید.", see: "دیدن بازی‌ها", play: "همین حالا بازی کنید", devs: "توسعه‌دهندگان", pgMenu: "بازی‌ها در Playgama", loading: "در حال بارگذاری" },
-  HE: { intro: "בחרו משחק שאתם באמת אוהבים והפעילו אותו בקלות בדפדפן.", see: "לצפייה במשחקים", play: "שחקו עכשיו", devs: "מפתחים", pgMenu: "משחקים ב-Playgama", loading: "טוען" },
+  AR: { more: "ترقبوا المزيد!", soon: "قريبًا", intro: "اختر لعبة تعجبك حقًا وشغّلها بسهولة في متصفحك.", see: "شاهد الألعاب", play: "العب الآن", devs: "المطورون", home: "ALAYMO، العودة إلى الأعلى", pgBtn: "عرض الألعاب على Playgama", pgMenu: "ألعاب على Playgama", playGame: "العب {name} على Playgama (يفتح في تبويب جديد)", aboutLink: "حول", plLink: "افتح Playgama.com (يفتح في تبويب جديد)", lang: "اللغة", loading: "جارٍ التحميل" },
+  EN: { more: "Stay tuned for more!", soon: "Coming soon", intro: "Pick a game you really like and launch it easily in your browser.", see: "See the games", play: "Play now", devs: "Developers", home: "ALAYMO, back to top", pgBtn: "Show games on Playgama", pgMenu: "Games on Playgama", playGame: "Play {name} on Playgama (opens in a new tab)", aboutLink: "About", plLink: "Open Playgama.com (opens in a new tab)", lang: "Language", loading: "Loading" },
+  FR: { more: "Restez connectés pour plus !", soon: "Bientôt disponible", intro: "Choisis un jeu qui te plaît vraiment et lance-le facilement dans ton navigateur.", see: "Voir les jeux", play: "Jouer maintenant", devs: "Développeurs", home: "ALAYMO, retour en haut", pgBtn: "Afficher les jeux sur Playgama", pgMenu: "Jeux sur Playgama", playGame: "Jouer à {name} sur Playgama (s'ouvre dans un nouvel onglet)", aboutLink: "À propos", plLink: "Ouvrir Playgama.com (s'ouvre dans un nouvel onglet)", lang: "Langue", loading: "Chargement" },
+  JP: { more: "お楽しみに！", soon: "近日公開", intro: "本当に好きなゲームを選んで、ブラウザで簡単に起動しよう。", see: "ゲームを見る", play: "今すぐプレイ", devs: "開発者", home: "ALAYMO、ページの先頭へ戻る", pgBtn: "Playgamaのゲームを表示", pgMenu: "Playgamaのゲーム", playGame: "Playgamaで{name}をプレイ（新しいタブで開きます）", aboutLink: "概要", plLink: "Playgama.comを開く（新しいタブで開きます）", lang: "言語", loading: "読み込み中" },
+  BR: { more: "Fique ligado para mais!", soon: "Em breve", intro: "Escolha um jogo de que você realmente gosta e abra-o facilmente no seu navegador.", see: "Ver os jogos", play: "Jogar agora", devs: "Desenvolvedores", home: "ALAYMO, voltar ao topo", pgBtn: "Mostrar jogos no Playgama", pgMenu: "Jogos no Playgama", playGame: "Jogar {name} no Playgama (abre em uma nova aba)", aboutLink: "Sobre", plLink: "Abrir Playgama.com (abre em uma nova aba)", lang: "Idioma", loading: "Carregando" },
+  CH: { more: "敬请期待更多！", soon: "即将推出", intro: "挑选你真正喜欢的游戏，在浏览器中轻松启动。", see: "查看游戏", play: "立即游玩", devs: "开发者", home: "ALAYMO，回到顶部", pgBtn: "显示 Playgama 上的游戏", pgMenu: "Playgama 上的游戏", playGame: "在 Playgama 上玩 {name}（在新标签页中打开）", aboutLink: "关于", plLink: "打开 Playgama.com（在新标签页中打开）", lang: "语言", loading: "加载中" },
+  ES: { more: "¡Mantente atento a más!", soon: "Próximamente", intro: "Elige un juego que de verdad te guste y ábrelo fácilmente en tu navegador.", see: "Ver los juegos", play: "Jugar ahora", devs: "Desarrolladores", pgMenu: "Juegos en Playgama", loading: "Cargando" },
+  DE: { more: "Bleib dran für mehr!", soon: "Demnächst", intro: "Wähle ein Spiel, das dir wirklich gefällt, und starte es ganz einfach im Browser.", see: "Spiele ansehen", play: "Jetzt spielen", devs: "Entwickler", pgMenu: "Spiele auf Playgama", loading: "Wird geladen" },
+  RU: { more: "Следите за новостями!", soon: "Скоро", intro: "Выберите игру, которая вам по-настоящему нравится, и легко запустите её в браузере.", see: "Смотреть игры", play: "Играть сейчас", devs: "Разработчики", pgMenu: "Игры на Playgama", loading: "Загрузка" },
+  HI: { more: "और के लिए जुड़े रहें!", soon: "जल्द आ रहा है", intro: "अपनी पसंद का कोई गेम चुनें और उसे अपने ब्राउज़र में आसानी से शुरू करें।", see: "गेम देखें", play: "अभी खेलें", devs: "डेवलपर्स", pgMenu: "Playgama पर गेम", loading: "लोड हो रहा है" },
+  BN: { more: "আরও জানতে সঙ্গে থাকুন!", soon: "শীঘ্রই আসছে", intro: "আপনার পছন্দের একটি গেম বেছে নিন এবং ব্রাউজারে সহজেই চালু করুন।", see: "গেমগুলো দেখুন", play: "এখনই খেলুন", devs: "ডেভেলপার", pgMenu: "Playgama-র গেম", loading: "লোড হচ্ছে" },
+  FA: { more: "منتظر موارد بیشتر باشید!", soon: "به‌زودی", intro: "بازی‌ای را که واقعاً دوست دارید انتخاب کنید و به‌راحتی در مرورگرتان اجرا کنید.", see: "دیدن بازی‌ها", play: "همین حالا بازی کنید", devs: "توسعه‌دهندگان", pgMenu: "بازی‌ها در Playgama", loading: "در حال بارگذاری" },
+  HE: { more: "הישארו מעודכנים לעוד!", soon: "בקרוב", intro: "בחרו משחק שאתם באמת אוהבים והפעילו אותו בקלות בדפדפן.", see: "לצפייה במשחקים", play: "שחקו עכשיו", devs: "מפתחים", pgMenu: "משחקים ב-Playgama", loading: "טוען" },
   ZG: { intro: "ⴼⵔⵏ ⵓⵔⴰⵔ ⵏⵏⴽ. ⵓⵔⴰⵔ ⴳ ⵓⴱⵔⴰⵡⵣⵔ ⵏⵏⴽ.", see: "ⵥⵕ ⵓⵔⴰⵔ", play: "ⵓⵔⴰⵔ ⵜⵓⵔⴰ", devs: "ⵉⵎⵙⵏⴼⵍⵓⵍⵏ", pgMenu: "ⵓⵔⴰⵔ ⴳ Playgama" },
   AM: { intro: "የሚወዱትን ጨዋታ ይምረጡ እና በአሳሽዎ ውስጥ በቀላሉ ያስጀምሩት።", see: "ጨዋታዎቹን ይመልከቱ", play: "አሁን ይጫወቱ", devs: "አልሚዎች", pgMenu: "በPlaygama ላይ ያሉ ጨዋታዎች", loading: "በመጫን ላይ" },
   SO: { intro: "Dooro ciyaar aad runtii jeceshahay oo si fudud ugu bilow browserkaaga.", see: "Arag ciyaaraha", play: "Ciyaar hadda", devs: "Horumariyayaasha", pgMenu: "Ciyaaraha Playgama", loading: "Waa la rarayaa" },
@@ -304,11 +389,11 @@ const T = {
   YO: { intro: "Yan ere tí o fẹ́ràn gan-an, kí o sì ṣí i ní irọ̀rùn nínú ẹ̀rọ aṣàwákiri rẹ.", see: "Wo àwọn eré", play: "Ṣeré báyìí", devs: "Àwọn olùgbéjáde", pgMenu: "Àwọn eré lórí Playgama", loading: "Ń gbé e wọlé" },
   IG: { intro: "Họrọ egwuregwu ị hụrụ n'anya n'ezie, malite ya n'ụzọ dị mfe na ihe nchọgharị gị.", see: "Lee egwuregwu ndị a", play: "Gbaa ugbu a", devs: "Ndị mmepe", pgMenu: "Egwuregwu na Playgama", loading: "Na-ebugo" },
   ZU: { intro: "Khetha umdlalo osuthandwa ngempela, uwuqalise kalula kusiphequluli sakho.", see: "Buka imidlalo", play: "Dlala manje", devs: "Abakhi", pgMenu: "Imidlalo ku-Playgama", loading: "Iyalayisha" },
-  ID: { intro: "Pilih game yang benar-benar kamu suka dan jalankan dengan mudah di browser.", see: "Lihat game", play: "Main sekarang", devs: "Pengembang", pgMenu: "Game di Playgama", loading: "Memuat" },
-  MS: { intro: "Pilih permainan yang anda benar-benar suka dan lancarkannya dengan mudah dalam pelayar anda.", see: "Lihat permainan", play: "Main sekarang", devs: "Pembangun", pgMenu: "Permainan di Playgama", loading: "Memuatkan" },
-  TL: { intro: "Pumili ng larong talagang gusto mo at madaling simulan ito sa iyong browser.", see: "Tingnan ang mga laro", play: "Maglaro na", devs: "Mga developer", pgMenu: "Mga laro sa Playgama", loading: "Naglo-load" },
+  ID: { more: "Nantikan lebih banyak lagi!", soon: "Segera hadir", intro: "Pilih game yang benar-benar kamu suka dan jalankan dengan mudah di browser.", see: "Lihat game", play: "Main sekarang", devs: "Pengembang", pgMenu: "Game di Playgama", loading: "Memuat" },
+  MS: { more: "Nantikan lebih banyak lagi!", soon: "Akan datang", intro: "Pilih permainan yang anda benar-benar suka dan lancarkannya dengan mudah dalam pelayar anda.", see: "Lihat permainan", play: "Main sekarang", devs: "Pembangun", pgMenu: "Permainan di Playgama", loading: "Memuatkan" },
+  TL: { more: "Abangan ang higit pa!", soon: "Malapit na", intro: "Pumili ng larong talagang gusto mo at madaling simulan ito sa iyong browser.", see: "Tingnan ang mga laro", play: "Maglaro na", devs: "Mga developer", pgMenu: "Mga laro sa Playgama", loading: "Naglo-load" },
   MI: { intro: "Kōwhiria he kēmu e tino pai ana ki a koe, ka tīmata māmā i roto i tō pūtirotiro.", see: "Tirohia ngā kēmu", play: "Tākaro āianei", devs: "Ngā kaiwhakawhanake", pgMenu: "Ngā kēmu i Playgama", loading: "E utaina ana" },
-  KO: { intro: "마음에 드는 게임을 골라 브라우저에서 간편하게 실행하세요.", see: "게임 보기", play: "지금 플레이", devs: "개발자", pgMenu: "Playgama 게임", loading: "로딩 중" }
+  KO: { more: "더 많은 소식을 기대해 주세요!", soon: "출시 예정", intro: "마음에 드는 게임을 골라 브라우저에서 간편하게 실행하세요.", see: "게임 보기", play: "지금 플레이", devs: "개발자", pgMenu: "Playgama 게임", loading: "로딩 중" }
 };
 // Text of the "leaving the site" warning. A language missing here falls back to English.
 const W = {
@@ -333,7 +418,8 @@ const setLang = tag => {
   document.documentElement.dir = l.dir || "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
-  document.querySelectorAll(".game .main").forEach((a, i) => a.setAttribute("aria-label", t.playGame.replace("{name}", games[i].name)));
+  const live = games.filter(g => g.playgama);
+  document.querySelectorAll(".game .main").forEach((a, i) => a.setAttribute("aria-label", t.playGame.replace("{name}", live[i].name)));
   langList.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(b.dataset.tag === l.tag)));
   document.dispatchEvent(new Event("langchange"));
 };
